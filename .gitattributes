@@ -1,0 +1,11 @@
+* text=auto
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+*.psd1 text eol=crlf
+*.json text eol=lf
+*.md   text eol=lf
+# Generated CSV is compared byte-for-byte by Tools/Export-CatalogCsv.ps1 -Check
+*.csv  -text
+*.html text eol=crlf
+*.png binary

@@ -1,0 +1,2 @@
+# Keeps the Logs folder in the repository. Runtime logs are written to
+# <Destination>\Logs (by default %USERPROFILE%\Downloads\WindowsEssentials\Logs).

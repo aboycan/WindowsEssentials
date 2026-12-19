@@ -1,0 +1,12 @@
+# WindowsEssentials settings - example.
+#
+# Copy this file to WindowsEssentials.properties (next to the script, for a portable copy)
+# or to %APPDATA%\WindowsEssentials\WindowsEssentials.properties (per Windows user).
+# Easier and safer: run  WindowsEssentials.bat -SetGitHubToken  which saves the token encrypted.
+#
+# GitHub token: free, needs no permissions; raises the GitHub API limit from 60 to 5000 requests/hour.
+# Create it at https://github.com/settings/personal-access-tokens/new
+#   Repository access: Public repositories. Leave all permissions unchanged.
+# Never share this file or commit it to a repository.
+#
+# GITHUB_TOKEN=github_pat_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

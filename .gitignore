@@ -1,0 +1,9 @@
+Logs/*
+!Logs/.gitkeep
+Tests/results/
+*.part
+manifest.json
+manifest.json.tmp
+WindowsEssentials.properties
+sources.csv
+fixed.csv

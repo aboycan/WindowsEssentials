@@ -1,0 +1,202 @@
+{
+  "_comment": "Real release asset names (sources noted per app) used to test the catalogue patterns offline. 'match' must match the pattern for that architecture; 'reject' must not match any architecture pattern of that app.",
+  "samples": {
+    "Brave": {
+      "source": "winget installer URLs for brave/brave-browser v1.83.118",
+      "match": {
+        "x64": [
+          "BraveBrowserStandaloneSetup.exe"
+        ],
+        "ARM64": [
+          "BraveBrowserStandaloneSetupArm64.exe"
+        ]
+      },
+      "reject": [
+        "BraveBrowserStandaloneSilentSetupArm64.exe",
+        "BraveBrowserSetup.exe"
+      ]
+    },
+    "OBSStudio": {
+      "source": "SourceForge mirror of obsproject/obs-studio 31.1.2",
+      "match": {
+        "x64": [
+          "OBS-Studio-31.1.2-Windows-x64-Installer.exe"
+        ]
+      },
+      "reject": [
+        "OBS-Studio-31.1.2-Windows-x64.zip",
+        "OBS-Studio-31.1.2-Windows-arm64.zip",
+        "OBS-Studio-31.1.2-Windows-x64-PDBs.zip"
+      ]
+    },
+    "HandBrake": {
+      "source": "stealthpuppy apptracker / SourceForge mirror 1.9.2, 1.10.x",
+      "match": {
+        "x64": [
+          "HandBrake-1.9.2-x86_64-Win_GUI.exe"
+        ],
+        "ARM64": [
+          "HandBrake-1.10.0-arm64-Win_GUI.exe"
+        ]
+      },
+      "reject": [
+        "HandBrake-1.9.2-x86_64-Win_GUI.zip",
+        "HandBrake-1.9.2-x86_64-Win_GUI.exe.sig",
+        "HandBrakeCLI-1.9.2-win-x86_64.zip"
+      ]
+    },
+    "PodmanDesktop": {
+      "source": "winget/Chocolatey installer URLs",
+      "match": {
+        "x64": [
+          "podman-desktop-1.28.3-setup-x64.exe"
+        ],
+        "ARM64": [
+          "podman-desktop-1.28.3-setup-arm64.exe"
+        ]
+      },
+      "reject": [
+        "podman-desktop-airgap-1.20.2-setup-x64.exe",
+        "podman-desktop-1.20.2-setup-arm64.exe.blockmap",
+        "podman-desktop-airgap-1.20.2-setup.exe"
+      ]
+    },
+    "DBeaver": {
+      "source": "public listings of dbeaver/dbeaver 26.0.3 release assets",
+      "match": {
+        "x64": [
+          "dbeaver-ce-26.0.3-windows-x86_64.exe"
+        ],
+        "ARM64": [
+          "dbeaver-ce-26.0.3-windows-aarch64.exe"
+        ]
+      },
+      "reject": [
+        "dbeaver-ce-26.0.3-windows-x86_64.zip",
+        "dbeaver-ce-26.0.3-windows-aarch64.zip",
+        "dbeaver-le-26.3.0-windows-x86_64.exe"
+      ]
+    },
+    "Bruno": {
+      "source": "SourceForge mirror of usebruno/bruno 3.2.2",
+      "match": {
+        "x64": [
+          "bruno_3.2.2_x64_win.exe"
+        ],
+        "ARM64": [
+          "bruno_3.2.2_arm64_win.exe"
+        ]
+      },
+      "reject": [
+        "bruno_3.2.2_x64_win.msi",
+        "bruno_3.2.2_x64_win.exe.blockmap",
+        "bruno_3.2.2_arm64_win.zip"
+      ]
+    },
+    "KeePassXC": {
+      "source": "2.7.x records (2.8 names unconfirmed)",
+      "match": {
+        "x64": [
+          "KeePassXC-2.7.12-Win64.msi"
+        ]
+      },
+      "reject": [
+        "KeePassXC-2.7.10-Win64-LegacyWindows.msi",
+        "KeePassXC-2.7.12-Win64.zip"
+      ]
+    },
+    "GitHubCLI": {
+      "source": "Chocolatey gh package URLs",
+      "match": {
+        "x64": [
+          "gh_2.91.0_windows_amd64.msi"
+        ]
+      },
+      "reject": []
+    },
+    "VSCodium": {
+      "source": "VSCodium GitHub release notes / stealthpuppy",
+      "match": {
+        "x64": [
+          "VSCodiumUserSetup-x64-1.103.25610.exe"
+        ],
+        "ARM64": [
+          "VSCodiumUserSetup-arm64-1.103.25610.exe"
+        ]
+      },
+      "reject": [
+        "VSCodiumSetup-x64-1.103.25610.exe",
+        "VSCodium-x64-1.103.25610.msi",
+        "VSCodium-win32-x64-1.103.25610.zip"
+      ]
+    },
+    "Audacity": {
+      "source": "public listing of audacity/audacity 4.0.2 (ARM64 MSI)",
+      "match": {
+        "ARM64": [
+          "audacity-win-4.0.2-arm64.msi"
+        ]
+      },
+      "reject": [
+        "audacity-win-3.7.5-64bit.exe",
+        "audacity-win-4.0.2-arm64.zip",
+        "CHECKSUMS.txt"
+      ]
+    },
+    "PeaZip": {
+      "source": "npackd records",
+      "match": {
+        "x64": [
+          "peazip-10.7.0.WIN64.exe"
+        ],
+        "x86": [
+          "peazip-10.0.0.WINDOWS.exe"
+        ]
+      },
+      "reject": []
+    },
+    "HeidiSQL": {
+      "source": "Chocolatey / winget installer URLs",
+      "match": {
+        "x64": [
+          "HeidiSQL_12.23.0.7453_Setup.exe"
+        ]
+      },
+      "reject": []
+    },
+    "VeraCrypt": {
+      "source": "official SourceForge mirror listing for 1.26.20",
+      "match": {
+        "x64": [
+          "VeraCrypt_Setup_x64_1.26.20.msi"
+        ]
+      },
+      "reject": [
+        "VeraCrypt Setup 1.26.20.exe",
+        "VeraCrypt Portable 1.26.20.exe",
+        "VeraCrypt_1.26.20_Windows_Symbols.zip.sig"
+      ]
+    },
+    "ShareX": {
+      "source": "GitHub release ShareX/ShareX v22.5.0 (asset list reported by the tool on Windows, 2026-12-19)",
+      "match": {
+        "x64": [
+          "ShareX-22.5.0-setup-x64.exe"
+        ]
+      },
+      "reject": [
+        "ShareX-22.5.0-portable-x64.zip"
+      ]
+    }
+  },
+  "versionRegexSamples": {
+    "Audacity": {
+      "tag": "Audacity-4.0.2",
+      "expected": "4.0.2"
+    },
+    "Insomnia": {
+      "tag": "core@11.0.2",
+      "expected": "11.0.2"
+    }
+  }
+}

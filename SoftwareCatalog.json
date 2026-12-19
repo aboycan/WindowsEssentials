@@ -1,0 +1,4300 @@
+{
+  "schemaVersion": 2,
+  "catalogUpdated": "2026-12-19",
+  "licenseTypes": {
+    "FOSS": "Free and open-source (OSI-approved licence). Included by default.",
+    "Freeware": "Proprietary, free of charge. Needs -IncludeFreeware (or naming it with -App).",
+    "Trial": "Proprietary trial/shareware. Needs -IncludeFreeware (or -App).",
+    "SourceAvailable": "Source published under a non-OSI licence (e.g. BUSL, SSPL, NPSL). Needs -IncludeFreeware (or -App).",
+    "Commercial": "Proprietary with paid tiers or usage restrictions. Needs -IncludeFreeware (or -App)."
+  },
+  "distributionTypes": {
+    "Offline": "Full standalone installer.",
+    "WebInstaller": "Bootstrapper that downloads during setup. Needs -AllowWebInstaller.",
+    "Portable": "ZIP or single executable, no installer.",
+    "Manual": "No stable direct download; the tool shows the official page instead."
+  },
+  "categories": [
+    {
+      "name": "Browsers",
+      "description": "Web browsers",
+      "aliases": []
+    },
+    {
+      "name": "Compression",
+      "description": "Archive managers",
+      "aliases": []
+    },
+    {
+      "name": "Media",
+      "description": "Audio and video tools",
+      "aliases": []
+    },
+    {
+      "name": "Editors",
+      "description": "Text and code editors, diff tools",
+      "aliases": []
+    },
+    {
+      "name": "IDEs",
+      "description": "Integrated development environments",
+      "aliases": []
+    },
+    {
+      "name": "Languages and Runtimes",
+      "description": "Programming languages, SDKs and runtimes",
+      "aliases": [
+        "Runtimes",
+        "Languages",
+        "Development"
+      ]
+    },
+    {
+      "name": "Java Development",
+      "description": "JDK and Java build tools",
+      "aliases": [
+        "Java"
+      ]
+    },
+    {
+      "name": "Security",
+      "description": "Passwords, encryption, keys",
+      "aliases": []
+    },
+    {
+      "name": "Networking",
+      "description": "Network analysis and remote access",
+      "aliases": [
+        "RemoteAccess",
+        "Network"
+      ]
+    },
+    {
+      "name": "API Tools",
+      "description": "API clients",
+      "aliases": [
+        "API"
+      ]
+    },
+    {
+      "name": "Databases",
+      "description": "Database clients and servers",
+      "aliases": [
+        "Database"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "description": "Version control, containers, IaC",
+      "aliases": []
+    },
+    {
+      "name": "Testing and Automation",
+      "description": "Load testing and automation",
+      "aliases": [
+        "Testing",
+        "Automation"
+      ]
+    },
+    {
+      "name": "Windows Administration",
+      "description": "System administration and power-user tools",
+      "aliases": [
+        "Utilities",
+        "Admin",
+        "WindowsAdmin"
+      ]
+    },
+    {
+      "name": "Productivity",
+      "description": "Office, mail, notes, PDF, screenshots",
+      "aliases": [
+        "Office"
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "id": "Firefox",
+      "name": "Mozilla Firefox",
+      "category": "Browsers",
+      "description": "Open-source web browser by Mozilla.",
+      "license": "MPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Mozilla Corporation",
+      "homepage": "https://www.mozilla.org/firefox/",
+      "downloadSource": "https://archive.mozilla.org/pub/firefox/releases/",
+      "downloadMethod": "Mozilla product-details API + release archive",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Full installer verified against the release SHA256SUMS. The default 'Firefox Installer.exe' is a stub and is not used.",
+      "aliases": [
+        "MozillaFirefox"
+      ],
+      "tags": [
+        "browser",
+        "web"
+      ],
+      "resolver": "Mozilla",
+      "resolverConfig": {
+        "versionUrl": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+        "versionKey": "LATEST_FIREFOX_VERSION",
+        "archiveBase": "https://archive.mozilla.org/pub/firefox/releases/",
+        "fileTemplate": "Firefox Setup {version}.exe",
+        "language": "en-US",
+        "platforms": {
+          "x64": "win64",
+          "x86": "win32",
+          "ARM64": "win64-aarch64"
+        }
+      },
+      "allowedHosts": [
+        "archive.mozilla.org",
+        "*.mozilla.net",
+        "*.mozilla.org"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Mozilla Corporation"
+      },
+      "minSizeMB": 40,
+      "fileStem": "Firefox",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://firefox-source-docs.mozilla.org/browser/installer/windows/installer/FullConfig.html"
+      },
+      "sourceCheck": {
+        "status": "RuntimeObserved",
+        "date": "2026-12-19",
+        "method": "Resolved and downloaded by the tool on Windows 11 x64 / PowerShell 5.1 on 2026-12-19 (user test run, Chrome/Firefox reached the download stage)."
+      }
+    },
+    {
+      "id": "Brave",
+      "name": "Brave Browser",
+      "category": "Browsers",
+      "description": "Privacy-focused Chromium-based browser.",
+      "license": "MPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Brave Software, Inc.",
+      "homepage": "https://brave.com/",
+      "downloadSource": "https://github.com/brave/brave-browser/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Uses the 'StandaloneSetup' (offline) asset, not the web 'BraveBrowserSetup.exe'. Silent switches are not vendor-documented, so installation runs interactively.",
+      "aliases": [],
+      "tags": [
+        "browser",
+        "chromium",
+        "privacy"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "brave/brave-browser",
+        "assetPatterns": {
+          "x64": "^BraveBrowserStandaloneSetup\\.exe$",
+          "ARM64": "^BraveBrowserStandaloneSetupArm64\\.exe$",
+          "x86": "^BraveBrowserStandaloneSetup32\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Brave Software"
+      },
+      "minSizeMB": 50,
+      "fileStem": "BraveStandaloneSetup",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": "https://github.com/brave/brave-browser/wiki"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (silentinstallhq winget manifests, x64 + ARM64); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "Chrome",
+      "name": "Google Chrome",
+      "category": "Browsers",
+      "description": "Google's web browser (Enterprise standalone MSI).",
+      "license": "Proprietary (Google Chrome Terms of Service)",
+      "licenseType": "Freeware",
+      "publisher": "Google LLC",
+      "homepage": "https://www.google.com/chrome/",
+      "downloadSource": "https://chromeenterprise.google/download/",
+      "downloadMethod": "Chrome Enterprise MSI permalink + VersionHistory API",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "ChromeSetup.exe (consumer) is a web bootstrapper and is not used.",
+      "aliases": [
+        "GoogleChrome"
+      ],
+      "tags": [
+        "browser",
+        "chromium"
+      ],
+      "resolver": "Chrome",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+          "x86": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi",
+          "ARM64": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise_arm64.msi"
+        },
+        "versionPlatforms": {
+          "x64": "win64",
+          "x86": "win",
+          "ARM64": "win_arm64"
+        }
+      },
+      "allowedHosts": [
+        "dl.google.com",
+        "*.gvt1.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Google LLC"
+      },
+      "minSizeMB": 50,
+      "fileStem": "GoogleChrome",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://support.google.com/chrome/a/answer/9020580"
+      },
+      "sourceCheck": {
+        "status": "RuntimeObserved",
+        "date": "2026-12-19",
+        "method": "Resolved and downloaded by the tool on Windows 11 x64 / PowerShell 5.1 on 2026-12-19 (user test run, Chrome/Firefox reached the download stage)."
+      }
+    },
+    {
+      "id": "Edge",
+      "name": "Microsoft Edge",
+      "category": "Browsers",
+      "description": "Microsoft's Chromium-based browser (Edge for Business MSI).",
+      "license": "Proprietary (Microsoft Software License Terms)",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://www.microsoft.com/edge/",
+      "downloadSource": "https://www.microsoft.com/edge/business/download",
+      "downloadMethod": "Edge update API (enterprise view)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Preinstalled on Windows 10/11; useful for repair or offline deployment.",
+      "aliases": [
+        "MicrosoftEdge"
+      ],
+      "tags": [
+        "browser"
+      ],
+      "resolver": "Edge",
+      "resolverConfig": {
+        "channel": "Stable",
+        "apiUrl": "https://edgeupdates.microsoft.com/api/products?view=enterprise",
+        "architectures": {
+          "x64": "x64",
+          "x86": "x86",
+          "ARM64": "arm64"
+        }
+      },
+      "allowedHosts": [
+        "*.microsoft.com",
+        "*.windowsupdate.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 100,
+      "fileStem": "MicrosoftEdgeEnterprise",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/deployedge/deploy-edge-with-windows-10-and-11"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "7Zip",
+      "name": "7-Zip",
+      "category": "Compression",
+      "description": "File archiver with a high compression ratio.",
+      "license": "LGPL-2.1 (unRAR restriction)",
+      "licenseType": "FOSS",
+      "publisher": "Igor Pavlov",
+      "homepage": "https://www.7-zip.org/",
+      "downloadSource": "https://github.com/ip7z/7zip/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "7-Zip installers are not Authenticode-signed; verified against the GitHub asset SHA-256 digest.",
+      "aliases": [
+        "7-Zip",
+        "SevenZip"
+      ],
+      "tags": [
+        "archive",
+        "zip",
+        "7z"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "ip7z/7zip",
+        "assetPatterns": {
+          "x64": "^7z\\d+-x64\\.exe$",
+          "ARM64": "^7z\\d+-arm64\\.exe$",
+          "x86": "^7z\\d+\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "7-Zip",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.7-zip.org/faq.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "PeaZip",
+      "name": "PeaZip",
+      "category": "Compression",
+      "description": "Archive manager supporting 200+ formats.",
+      "license": "LGPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Giorgio Tani",
+      "homepage": "https://peazip.github.io/",
+      "downloadSource": "https://github.com/peazip/PeaZip/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Inno Setup installer. No native ARM64 installer; x64 runs under emulation on Windows 11 ARM64.",
+      "aliases": [],
+      "tags": [
+        "archive",
+        "zip"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "peazip/PeaZip",
+        "assetPatterns": {
+          "x64": "^peazip-[\\d.]+\\.WIN64\\.exe$",
+          "x86": "^peazip-[\\d.]+\\.WINDOWS\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "PeaZip",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART",
+        "requiresAdmin": true,
+        "docsUrl": "https://jrsoftware.org/ishelp/topic_setupcmdline.htm"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (npackd package records for 10.x WIN64/WINDOWS); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "WinRAR",
+      "name": "WinRAR",
+      "category": "Compression",
+      "description": "Archive manager for RAR and ZIP files (40-day trial).",
+      "license": "Proprietary shareware",
+      "licenseType": "Trial",
+      "publisher": "win.rar GmbH",
+      "homepage": "https://www.rarlab.com/",
+      "downloadSource": "https://www.rarlab.com/download.htm",
+      "downloadMethod": "Official download page (version scraped)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Trial software: excluded unless -IncludeFreeware or requested by -App. English build only.",
+      "aliases": [
+        "RAR"
+      ],
+      "tags": [
+        "archive",
+        "rar"
+      ],
+      "resolver": "PageScrape",
+      "resolverConfig": {
+        "pageUrl": "https://www.rarlab.com/download.htm",
+        "baseUrl": "https://www.rarlab.com",
+        "versionFormat": "WinRAR",
+        "patterns": {
+          "x64": "(?<path>/?rar/winrar-x64-(?<ver>\\d{3,4})\\.exe)",
+          "ARM64": "(?<path>/?rar/winrar-arm64-(?<ver>\\d{3,4})\\.exe)",
+          "x86": "(?<path>/?rar/winrar-x32-(?<ver>\\d{3,4})\\.exe)"
+        }
+      },
+      "allowedHosts": [
+        "www.rarlab.com",
+        "rarlab.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "win\\.rar GmbH"
+      },
+      "minSizeMB": 2,
+      "fileStem": "WinRAR",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.rarlab.com/download.htm"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "VLC",
+      "name": "VLC Media Player",
+      "category": "Media",
+      "description": "Media player that plays most audio and video formats.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "VideoLAN",
+      "homepage": "https://www.videolan.org/vlc/",
+      "downloadSource": "https://www.videolan.org/vlc/download-windows.html",
+      "downloadMethod": "Official download page + VideoLAN checksum",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Served by VideoLAN's mirror network: published SHA-256 and VideoLAN signature are both mandatory.",
+      "aliases": [
+        "VideoLAN",
+        "VLCMediaPlayer"
+      ],
+      "tags": [
+        "video",
+        "audio",
+        "player"
+      ],
+      "resolver": "VLC",
+      "resolverConfig": {
+        "pageUrl": "https://www.videolan.org/vlc/download-windows.html",
+        "downloadBase": "https://download.videolan.org/pub/videolan",
+        "checksumBase": "https://get.videolan.org",
+        "patterns": {
+          "x64": "get\\.videolan\\.org(?<path>/vlc/(?<ver>\\d+(?:\\.\\d+)+)/win64/vlc-\\k<ver>-win64\\.exe)",
+          "x86": "get\\.videolan\\.org(?<path>/vlc/(?<ver>\\d+(?:\\.\\d+)+)/win32/vlc-\\k<ver>-win32\\.exe)",
+          "ARM64": "get\\.videolan\\.org(?<path>/vlc/(?<ver>\\d+(?:\\.\\d+)+)/[a-z0-9-]*arm64[a-z0-9-]*/vlc-\\k<ver>-[a-z0-9-]*arm64[a-z0-9-]*\\.exe)"
+        }
+      },
+      "allowedHosts": [
+        "*"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "VideoLAN"
+      },
+      "minSizeMB": 20,
+      "fileStem": "VLC",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/L=1033 /S",
+        "requiresAdmin": true,
+        "docsUrl": "https://wiki.videolan.org/Documentation:Installing_VLC/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "MPC-HC",
+      "name": "MPC-HC (clsid2 fork)",
+      "category": "Media",
+      "description": "Lightweight media player (actively maintained clsid2 fork).",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "clsid2",
+      "homepage": "https://github.com/clsid2/mpc-hc",
+      "downloadSource": "https://github.com/clsid2/mpc-hc/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Interactive installation only (no vendor-documented silent switches).",
+      "aliases": [
+        "MPCHC",
+        "MediaPlayerClassic"
+      ],
+      "tags": [
+        "video",
+        "player"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "clsid2/mpc-hc",
+        "assetPatterns": {
+          "x64": "^MPC-HC\\.[\\d.]+\\.x64\\.exe$",
+          "x86": "^MPC-HC\\.[\\d.]+\\.x86\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "MPC-HC",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "HandBrake",
+      "name": "HandBrake",
+      "category": "Media",
+      "description": "Video transcoder.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The HandBrake Team",
+      "homepage": "https://handbrake.fr/",
+      "downloadSource": "https://github.com/HandBrake/HandBrake/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "DotNetDesktopRuntime"
+      ],
+      "notes": "Requires the Microsoft .NET Desktop Runtime (download DotNetDesktopRuntime too).",
+      "aliases": [],
+      "tags": [
+        "video",
+        "encoder"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "HandBrake/HandBrake",
+        "assetPatterns": {
+          "x64": "^HandBrake-[\\d.]+-x86_64-Win_GUI\\.exe$",
+          "ARM64": "^HandBrake-[\\d.]+-arm64-Win_GUI\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "HandBrake",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": "https://handbrake.fr/docs/"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (stealthpuppy apptracker / SourceForge mirror listing); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "Audacity",
+      "name": "Audacity",
+      "category": "Media",
+      "description": "Multi-track audio editor and recorder.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Muse Group / Audacity Team",
+      "homepage": "https://www.audacityteam.org/",
+      "downloadSource": "https://github.com/audacity/audacity/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Audacity 4.x ships MSI installers (x86_64 and ARM64; the ARM64 build has no plugin support) and no 32-bit build. Direct installer from GitHub, verified against the GitHub asset SHA-256 digest.",
+      "aliases": [],
+      "tags": [
+        "audio",
+        "editor"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "audacity/audacity",
+        "assetPatterns": {
+          "x64": "^audacity-win-[\\d.]+-(?:x86_64|x64|amd64|64bit)\\.msi$",
+          "ARM64": "^audacity-win-[\\d.]+-arm64\\.msi$"
+        },
+        "versionRegex": "(?<ver>\\d+(?:\\.\\d+)+)"
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 20,
+      "fileStem": "Audacity",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "4.x: ARM64 asset name audacity-win-4.0.2-arm64.msi confirmed from a public listing; x64 MSI name not yet seen, pattern accepts x86_64/x64/amd64/64bit. Seen failing with the 3.x EXE pattern on Windows 11 x64, 2026-12-19."
+      }
+    },
+    {
+      "id": "OBSStudio",
+      "name": "OBS Studio",
+      "category": "Media",
+      "description": "Video recording and live streaming.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "OBS Project",
+      "homepage": "https://obsproject.com/",
+      "downloadSource": "https://github.com/obsproject/obs-studio/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Only x64 ships an installer; the ARM64 build is a ZIP and is not selected.",
+      "aliases": [
+        "OBS"
+      ],
+      "tags": [
+        "video",
+        "streaming",
+        "recording"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "obsproject/obs-studio",
+        "assetPatterns": {
+          "x64": "^OBS-Studio-[\\d.]+-Windows-x64-Installer\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 80,
+      "fileStem": "OBS-Studio",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (SourceForge mirror 31.1.2, videohelp 32.1.x); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "NotepadPlusPlus",
+      "name": "Notepad++",
+      "category": "Editors",
+      "description": "Source code and text editor.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Don Ho",
+      "homepage": "https://notepad-plus-plus.org/",
+      "downloadSource": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "Notepad++",
+        "NPP"
+      ],
+      "tags": [
+        "editor",
+        "text"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "notepad-plus-plus/notepad-plus-plus",
+        "assetPatterns": {
+          "x64": "^npp\\.[\\d.]+\\.Installer\\.x64\\.exe$",
+          "ARM64": "^npp\\.[\\d.]+\\.Installer\\.arm64\\.exe$",
+          "x86": "^npp\\.[\\d.]+\\.Installer\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Notepad\\+\\+"
+      },
+      "minSizeMB": 3,
+      "fileStem": "NotepadPlusPlus",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://npp-user-manual.org/docs/command-prompt/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "VSCodium",
+      "name": "VSCodium",
+      "category": "Editors",
+      "description": "Telemetry-free, MIT-licensed build of VS Code.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "VSCodium",
+      "homepage": "https://vscodium.com/",
+      "downloadSource": "https://github.com/VSCodium/vscodium/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Per-user installer (no admin).",
+      "aliases": [],
+      "tags": [
+        "editor",
+        "code",
+        "ide"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "VSCodium/vscodium",
+        "assetPatterns": {
+          "x64": "^VSCodiumUserSetup-x64-[\\d.]+\\.exe$",
+          "ARM64": "^VSCodiumUserSetup-arm64-[\\d.]+\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 60,
+      "fileStem": "VSCodiumUserSetup",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART /MERGETASKS=!runcode",
+        "requiresAdmin": false,
+        "docsUrl": "https://jrsoftware.org/ishelp/topic_setupcmdline.htm"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (GitHub release notes table, stealthpuppy apptracker); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "VSCode",
+      "name": "Visual Studio Code",
+      "category": "Editors",
+      "description": "Microsoft's code editor (Microsoft-branded build).",
+      "license": "Proprietary (Microsoft Software License); source is MIT",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://code.visualstudio.com/",
+      "downloadSource": "https://code.visualstudio.com/Download",
+      "downloadMethod": "VS Code update API",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "The binary is distributed under a proprietary licence; use VSCodium for an MIT-licensed build.",
+      "aliases": [
+        "Code",
+        "VisualStudioCode"
+      ],
+      "tags": [
+        "editor",
+        "code"
+      ],
+      "resolver": "VSCode",
+      "resolverConfig": {
+        "platforms": {
+          "x64": "win32-x64-user",
+          "ARM64": "win32-arm64-user"
+        }
+      },
+      "allowedHosts": [
+        "*.visualstudio.com",
+        "*.microsoft.com",
+        "*.msecnd.net",
+        "*.azureedge.net"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 60,
+      "fileStem": "VSCodeUserSetup",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART /MERGETASKS=!runcode",
+        "requiresAdmin": false,
+        "docsUrl": "https://code.visualstudio.com/docs/setup/windows"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "WinMerge",
+      "name": "WinMerge",
+      "category": "Editors",
+      "description": "File and folder comparison and merge tool.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "WinMerge Team",
+      "homepage": "https://winmerge.org/",
+      "downloadSource": "https://github.com/WinMerge/winmerge/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "diff",
+        "merge",
+        "compare"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "WinMerge/winmerge",
+        "assetPatterns": {
+          "x64": "^WinMerge-[\\d.]+-x64-Setup\\.exe$",
+          "ARM64": "^WinMerge-[\\d.]+-ARM64-Setup\\.exe$",
+          "x86": "^WinMerge-[\\d.]+-Setup\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 3,
+      "fileStem": "WinMerge",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART",
+        "requiresAdmin": true,
+        "docsUrl": "https://jrsoftware.org/ishelp/topic_setupcmdline.htm"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "NetBeans",
+      "name": "Apache NetBeans",
+      "category": "IDEs",
+      "description": "IDE for Java, PHP, HTML5 and more.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Apache Software Foundation",
+      "homepage": "https://netbeans.apache.org/",
+      "downloadSource": "https://netbeans.apache.org/front/main/download/",
+      "downloadMethod": "Apache distribution directory + SHA-512 (official ASF binary release)",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "TemurinJDK"
+      ],
+      "notes": "Apache stopped publishing Windows installers with NetBeans 26; the community installers linked from netbeans.apache.org are not ASF releases. This entry downloads the official ASF platform-independent binary ZIP: extract it and run bin\\netbeans64.exe. Requires a JDK (TemurinJDK).",
+      "aliases": [
+        "ApacheNetBeans"
+      ],
+      "tags": [
+        "ide",
+        "java",
+        "php"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://dlcdn.apache.org/netbeans/netbeans/",
+          "pattern": "href=\"(?<ver>\\d+(?:\\.\\d+)?)/\""
+        },
+        "urls": {
+          "Any": "https://dlcdn.apache.org/netbeans/netbeans/{version}/netbeans-{version}-bin.zip"
+        },
+        "checksumUrls": {
+          "Any": "https://downloads.apache.org/netbeans/netbeans/{version}/netbeans-{version}-bin.zip.sha512"
+        },
+        "checksumAlgorithm": "SHA512"
+      },
+      "allowedHosts": [
+        "dlcdn.apache.org",
+        "downloads.apache.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 300,
+      "fileStem": "netbeans-bin",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Switched 2026-12-19 after the old netbeans-installers directory stopped receiving releases (seen failing on Windows 11 x64)."
+      }
+    },
+    {
+      "id": "IntelliJIDEA",
+      "name": "IntelliJ IDEA",
+      "category": "IDEs",
+      "description": "JetBrains Java/Kotlin IDE (unified distribution; core features free, Ultimate features need a subscription).",
+      "license": "Proprietary (JetBrains EULA); free tier",
+      "licenseType": "Freeware",
+      "publisher": "JetBrains s.r.o.",
+      "homepage": "https://www.jetbrains.com/idea/",
+      "downloadSource": "https://www.jetbrains.com/idea/download/",
+      "downloadMethod": "JetBrains releases API + checksum",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "JetBrains moved IntelliJ IDEA to a single distribution in 2025; the product code may change. Interactive install.",
+      "aliases": [
+        "IntelliJ",
+        "IDEA"
+      ],
+      "tags": [
+        "ide",
+        "java",
+        "kotlin"
+      ],
+      "resolver": "JetBrains",
+      "resolverConfig": {
+        "code": "IIU",
+        "apiUrl": "https://data.services.jetbrains.com/products/releases?code={code}&latest=true&type=release",
+        "platforms": {
+          "x64": "windows",
+          "ARM64": "windowsARM64"
+        }
+      },
+      "allowedHosts": [
+        "download.jetbrains.com",
+        "download-cdn.jetbrains.com",
+        "*.jetbrains.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "JetBrains"
+      },
+      "minSizeMB": 300,
+      "fileStem": "IntelliJIDEA",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.jetbrains.com/help/idea/installation-guide.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "VisualStudioCommunity",
+      "name": "Visual Studio Community",
+      "category": "IDEs",
+      "description": "Microsoft's full IDE for .NET and C++.",
+      "license": "Proprietary (free for individuals, OSS, education, small teams)",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://visualstudio.microsoft.com/",
+      "downloadSource": "https://visualstudio.microsoft.com/downloads/",
+      "downloadMethod": "Manual (web bootstrapper only)",
+      "distribution": "Manual",
+      "packageType": "exe",
+      "status": "ManualOnly",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Microsoft only ships a web bootstrapper. For offline use, run the bootstrapper with --layout to build a local installation cache.",
+      "aliases": [
+        "VisualStudio",
+        "VS"
+      ],
+      "tags": [
+        "ide",
+        "dotnet",
+        "c++"
+      ],
+      "resolver": "Manual",
+      "resolverConfig": {},
+      "allowedHosts": [
+        "*.microsoft.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "VisualStudioCommunity",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      },
+      "manualLinks": [
+        {
+          "label": "Visual Studio downloads",
+          "url": "https://visualstudio.microsoft.com/downloads/"
+        },
+        {
+          "label": "Create an offline installation (Microsoft Learn)",
+          "url": "https://learn.microsoft.com/visualstudio/install/create-an-offline-installation-of-visual-studio"
+        }
+      ]
+    },
+    {
+      "id": "EclipseIDE",
+      "name": "Eclipse IDE",
+      "category": "IDEs",
+      "description": "Extensible IDE for Java and other languages.",
+      "license": "EPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Eclipse Foundation",
+      "homepage": "https://www.eclipse.org/",
+      "downloadSource": "https://www.eclipse.org/downloads/packages/",
+      "downloadMethod": "Manual (package choice and mirror selection on eclipse.org)",
+      "distribution": "Manual",
+      "packageType": "zip",
+      "status": "ManualOnly",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "The Eclipse Installer is a web installer; full IDE packages are ZIPs served through mirror selection. Choose a package manually.",
+      "aliases": [
+        "Eclipse"
+      ],
+      "tags": [
+        "ide",
+        "java"
+      ],
+      "resolver": "Manual",
+      "resolverConfig": {},
+      "allowedHosts": [
+        "*.eclipse.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "Eclipse",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      },
+      "manualLinks": [
+        {
+          "label": "Eclipse IDE packages (ZIP)",
+          "url": "https://www.eclipse.org/downloads/packages/"
+        },
+        {
+          "label": "Eclipse Installer",
+          "url": "https://www.eclipse.org/downloads/"
+        }
+      ]
+    },
+    {
+      "id": "Python",
+      "name": "Python 3",
+      "category": "Languages and Runtimes",
+      "description": "Python programming language (classic full installer).",
+      "license": "PSF-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Python Software Foundation",
+      "homepage": "https://www.python.org/",
+      "downloadSource": "https://www.python.org/downloads/windows/",
+      "downloadMethod": "python.org downloads API (FTP index fallback)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Uses the newest stable release that still ships the classic installer (python.org is moving to the Python install manager).",
+      "aliases": [
+        "Python3",
+        "CPython"
+      ],
+      "tags": [
+        "language",
+        "python"
+      ],
+      "resolver": "Python",
+      "resolverConfig": {
+        "apiReleases": "https://www.python.org/api/v2/downloads/release/?is_published=true&pre_release=false",
+        "apiFiles": "https://www.python.org/api/v2/downloads/release_file/?release={0}",
+        "ftpRoot": "https://www.python.org/ftp/python/",
+        "filePatterns": {
+          "x64": "^python-(?<ver>\\d+\\.\\d+\\.\\d+)-amd64\\.exe$",
+          "ARM64": "^python-(?<ver>\\d+\\.\\d+\\.\\d+)-arm64\\.exe$",
+          "x86": "^python-(?<ver>\\d+\\.\\d+\\.\\d+)\\.exe$"
+        },
+        "maxCandidates": 6
+      },
+      "allowedHosts": [
+        "www.python.org"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "Python Software Foundation"
+      },
+      "minSizeMB": 20,
+      "fileStem": "Python",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/quiet InstallAllUsers=0 PrependPath=1 Include_test=0",
+        "requiresAdmin": false,
+        "docsUrl": "https://docs.python.org/3/using/windows.html#installing-without-ui"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "NodeJS",
+      "name": "Node.js LTS",
+      "category": "Languages and Runtimes",
+      "description": "JavaScript runtime, latest LTS line.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "OpenJS Foundation",
+      "homepage": "https://nodejs.org/",
+      "downloadSource": "https://nodejs.org/en/download",
+      "downloadMethod": "nodejs.org/dist index.json + SHASUMS256.txt",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Recent Node.js lines no longer publish 32-bit Windows builds; x86 is reported as unavailable when missing.",
+      "aliases": [
+        "Node",
+        "Node.js"
+      ],
+      "tags": [
+        "language",
+        "javascript"
+      ],
+      "resolver": "NodeJS",
+      "resolverConfig": {
+        "indexUrl": "https://nodejs.org/dist/index.json",
+        "baseUrl": "https://nodejs.org/dist/v{version}/",
+        "files": {
+          "x64": "node-v{version}-x64.msi",
+          "ARM64": "node-v{version}-arm64.msi",
+          "x86": "node-v{version}-x86.msi"
+        }
+      },
+      "allowedHosts": [
+        "nodejs.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "OpenJS Foundation"
+      },
+      "minSizeMB": 20,
+      "fileStem": "NodeJS",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Go",
+      "name": "Go",
+      "category": "Languages and Runtimes",
+      "description": "Go programming language toolchain.",
+      "license": "BSD-3-Clause",
+      "licenseType": "FOSS",
+      "publisher": "Google LLC (The Go Authors)",
+      "homepage": "https://go.dev/",
+      "downloadSource": "https://go.dev/dl/",
+      "downloadMethod": "go.dev/dl JSON (includes SHA-256)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "Golang"
+      ],
+      "tags": [
+        "language",
+        "go"
+      ],
+      "resolver": "GoLang",
+      "resolverConfig": {
+        "apiUrl": "https://go.dev/dl/?mode=json",
+        "arches": {
+          "x64": "amd64",
+          "ARM64": "arm64",
+          "x86": "386"
+        }
+      },
+      "allowedHosts": [
+        "go.dev",
+        "dl.google.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Google"
+      },
+      "minSizeMB": 40,
+      "fileStem": "Go",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Rust",
+      "name": "Rust (rustup-init)",
+      "category": "Languages and Runtimes",
+      "description": "Rust toolchain installer (rustup).",
+      "license": "MIT / Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Rust Project",
+      "homepage": "https://www.rust-lang.org/",
+      "downloadSource": "https://rustup.rs/",
+      "downloadMethod": "Static rustup-init permalink + .sha256",
+      "distribution": "WebInstaller",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "VisualStudioCommunity (C++ build tools)"
+      ],
+      "notes": "rustup-init downloads the toolchain during setup (web installer). Skipped unless -AllowWebInstaller. Needs the MSVC build tools.",
+      "aliases": [
+        "Rustup"
+      ],
+      "tags": [
+        "language",
+        "rust"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe",
+          "ARM64": "https://static.rust-lang.org/rustup/dist/aarch64-pc-windows-msvc/rustup-init.exe",
+          "x86": "https://static.rust-lang.org/rustup/dist/i686-pc-windows-msvc/rustup-init.exe"
+        },
+        "checksumUrls": {
+          "x64": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe.sha256",
+          "ARM64": "https://static.rust-lang.org/rustup/dist/aarch64-pc-windows-msvc/rustup-init.exe.sha256",
+          "x86": "https://static.rust-lang.org/rustup/dist/i686-pc-windows-msvc/rustup-init.exe.sha256"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "static.rust-lang.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "rustup-init",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": "https://rust-lang.github.io/rustup/installation/windows-msvc.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      },
+      "manualLinks": [
+        {
+          "label": "rustup (official installer)",
+          "url": "https://rustup.rs/"
+        },
+        {
+          "label": "Install Rust (rust-lang.org)",
+          "url": "https://www.rust-lang.org/tools/install"
+        }
+      ]
+    },
+    {
+      "id": "DotNetSDK",
+      "name": ".NET SDK (latest LTS)",
+      "category": "Languages and Runtimes",
+      "description": ".NET SDK for building applications.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Microsoft Corporation / .NET Foundation",
+      "homepage": "https://dotnet.microsoft.com/",
+      "downloadSource": "https://dotnet.microsoft.com/download",
+      "downloadMethod": ".NET release metadata (SHA-512)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "DotNetSdk",
+        ".NETSDK"
+      ],
+      "tags": [
+        "dotnet",
+        "sdk",
+        "csharp"
+      ],
+      "resolver": "DotNet",
+      "resolverConfig": {
+        "indexUrl": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",
+        "component": "sdk",
+        "rids": {
+          "x64": "win-x64",
+          "x86": "win-x86",
+          "ARM64": "win-arm64"
+        }
+      },
+      "allowedHosts": [
+        "*.microsoft.com",
+        "*.azureedge.net",
+        "*.blob.core.windows.net"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 100,
+      "fileStem": "DotNetSDK",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/dotnet/core/install/windows#command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "DotNetDesktopRuntime",
+      "name": ".NET Desktop Runtime (latest LTS)",
+      "category": "Languages and Runtimes",
+      "description": "Runtime for .NET desktop (WinForms/WPF) apps.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Microsoft Corporation / .NET Foundation",
+      "homepage": "https://dotnet.microsoft.com/",
+      "downloadSource": "https://dotnet.microsoft.com/download",
+      "downloadMethod": ".NET release metadata (SHA-512)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "DotNet",
+        ".NET",
+        "NetDesktopRuntime"
+      ],
+      "tags": [
+        "dotnet",
+        "runtime"
+      ],
+      "resolver": "DotNet",
+      "resolverConfig": {
+        "indexUrl": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",
+        "component": "windowsdesktop",
+        "rids": {
+          "x64": "win-x64",
+          "x86": "win-x86",
+          "ARM64": "win-arm64"
+        }
+      },
+      "allowedHosts": [
+        "*.microsoft.com",
+        "*.azureedge.net",
+        "*.blob.core.windows.net"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 30,
+      "fileStem": "WindowsDesktopRuntime",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/dotnet/core/install/windows#command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "VCRedist",
+      "name": "Microsoft Visual C++ Redistributable v14 (native)",
+      "category": "Languages and Runtimes",
+      "description": "Microsoft C/C++ runtime libraries required by many applications.",
+      "license": "Proprietary (Microsoft redistributable)",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "downloadSource": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "downloadMethod": "Microsoft aka.ms permalink",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {
+        "ARM64": [
+          "x64",
+          "ARM64"
+        ]
+      },
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "On ARM64 the x64 package is used: Microsoft documents that it contains both ARM64 and x64 binaries.",
+      "aliases": [
+        "VCRuntime",
+        "VisualCpp"
+      ],
+      "tags": [
+        "runtime",
+        "c++"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://aka.ms/vc14/vc_redist.x64.exe",
+          "x86": "https://aka.ms/vc14/vc_redist.x86.exe",
+          "ARM64": "https://aka.ms/vc14/vc_redist.arm64.exe"
+        },
+        "fallbackUrls": {
+          "x64": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+          "x86": "https://aka.ms/vs/17/release/vc_redist.x86.exe",
+          "ARM64": "https://aka.ms/vs/17/release/vc_redist.arm64.exe"
+        },
+        "extension": "exe"
+      },
+      "allowedHosts": [
+        "aka.ms",
+        "*.microsoft.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 10,
+      "fileStem": "VC_redist",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "VCRedistX86",
+      "name": "Microsoft Visual C++ Redistributable v14 x86 (32-bit apps)",
+      "category": "Languages and Runtimes",
+      "description": "Microsoft C/C++ runtime libraries required by many applications.",
+      "license": "Proprietary (Microsoft redistributable)",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "downloadSource": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "downloadMethod": "Microsoft aka.ms permalink",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "x86",
+      "dependencies": [],
+      "notes": "32-bit applications need the x86 runtime even on 64-bit Windows.",
+      "aliases": [
+        "VCRedist32"
+      ],
+      "tags": [
+        "runtime",
+        "c++"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x86": "https://aka.ms/vc14/vc_redist.x86.exe"
+        },
+        "fallbackUrls": {
+          "x86": "https://aka.ms/vs/17/release/vc_redist.x86.exe"
+        },
+        "extension": "exe"
+      },
+      "allowedHosts": [
+        "aka.ms",
+        "*.microsoft.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 10,
+      "fileStem": "VC_redist",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "PowerShell",
+      "name": "PowerShell 7 (MSI, LTS line)",
+      "category": "Windows Administration",
+      "description": "Cross-platform PowerShell.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://github.com/PowerShell/PowerShell",
+      "downloadSource": "https://github.com/PowerShell/PowerShell/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "PowerShell 7.7+ ships no MSI (MSIX/ZIP only). This entry uses the newest stable release that still has an MSI, i.e. the 7.6 LTS line (MSI supported for its lifecycle); the tool reports which version it picked.",
+      "aliases": [
+        "pwsh",
+        "PowerShell7"
+      ],
+      "tags": [
+        "shell",
+        "admin",
+        "scripting"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "PowerShell/PowerShell",
+        "assetPatterns": {
+          "x64": "^PowerShell-[\\d.]+-win-x64\\.msi$",
+          "ARM64": "^PowerShell-[\\d.]+-win-arm64\\.msi$",
+          "x86": "^PowerShell-[\\d.]+-win-x86\\.msi$"
+        },
+        "searchReleases": true
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 50,
+      "fileStem": "PowerShell",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows#install-the-msi-package-from-the-command-line"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "2026-12-19: latest v7.7.1 has no MSI (seen on Windows); searchReleases falls back to the 7.6 LTS MSI."
+      }
+    },
+    {
+      "id": "TemurinJDK",
+      "name": "Eclipse Temurin JDK (latest LTS)",
+      "category": "Java Development",
+      "description": "OpenJDK build from Eclipse Adoptium, newest LTS.",
+      "license": "GPL-2.0 with Classpath Exception",
+      "licenseType": "FOSS",
+      "publisher": "Eclipse Adoptium",
+      "homepage": "https://adoptium.net/",
+      "downloadSource": "https://adoptium.net/temurin/releases/",
+      "downloadMethod": "Adoptium API v3 (includes SHA-256)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Newest LTS feature release reported by the Adoptium API. 32-bit builds exist only for older LTS lines.",
+      "aliases": [
+        "Temurin",
+        "JDK",
+        "Java",
+        "OpenJDK"
+      ],
+      "tags": [
+        "java",
+        "jdk"
+      ],
+      "resolver": "Adoptium",
+      "resolverConfig": {
+        "releasesUrl": "https://api.adoptium.net/v3/info/available_releases",
+        "assetsUrl": "https://api.adoptium.net/v3/assets/latest/{feature}/hotspot?architecture={arch}&image_type=jdk&os=windows&vendor=eclipse",
+        "arches": {
+          "x64": "x64",
+          "ARM64": "aarch64",
+          "x86": "x32"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 100,
+      "fileStem": "TemurinJDK",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://adoptium.net/installation/windows/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Maven",
+      "name": "Apache Maven",
+      "category": "Java Development",
+      "description": "Java build and dependency management tool.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Apache Software Foundation",
+      "homepage": "https://maven.apache.org/",
+      "downloadSource": "https://maven.apache.org/download.cgi",
+      "downloadMethod": "Official version source + vendor checksum",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "TemurinJDK"
+      ],
+      "notes": "Portable ZIP: extract and add bin to PATH. Requires a JDK. Tracks the Maven 3 line.",
+      "aliases": [
+        "ApacheMaven",
+        "mvn"
+      ],
+      "tags": [
+        "java",
+        "build"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://maven.apache.org/download.cgi",
+          "pattern": "apache-maven-(?<ver>3\\.\\d+\\.\\d+)-bin\\.zip"
+        },
+        "urls": {
+          "Any": "https://dlcdn.apache.org/maven/maven-3/{version}/binaries/apache-maven-{version}-bin.zip"
+        },
+        "checksumUrls": {
+          "Any": "https://downloads.apache.org/maven/maven-3/{version}/binaries/apache-maven-{version}-bin.zip.sha512"
+        },
+        "checksumAlgorithm": "SHA512"
+      },
+      "allowedHosts": [
+        "dlcdn.apache.org",
+        "downloads.apache.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "apache-maven",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Gradle",
+      "name": "Gradle",
+      "category": "Java Development",
+      "description": "Build automation tool for JVM projects.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Gradle Inc.",
+      "homepage": "https://gradle.org/",
+      "downloadSource": "https://gradle.org/releases/",
+      "downloadMethod": "Official version source + vendor checksum",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "TemurinJDK"
+      ],
+      "notes": "Portable ZIP: extract and add bin to PATH. Requires a JDK.",
+      "aliases": [],
+      "tags": [
+        "java",
+        "build"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "JsonPath",
+          "url": "https://services.gradle.org/versions/current",
+          "path": "version"
+        },
+        "urls": {
+          "Any": "https://services.gradle.org/distributions/gradle-{version}-bin.zip"
+        },
+        "checksumUrls": {
+          "Any": "https://services.gradle.org/distributions/gradle-{version}-bin.zip.sha256"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "services.gradle.org",
+        "*.gradle.org",
+        "*.gradle-dn.com",
+        "github.com",
+        "release-assets.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 50,
+      "fileStem": "gradle",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "2026-12-19: distributions now redirect from services.gradle.org to GitHub release assets; github.com and release-assets.githubusercontent.com allowed. Integrity still comes from the .sha256 file on services.gradle.org."
+      }
+    },
+    {
+      "id": "KeePassXC",
+      "name": "KeePassXC",
+      "category": "Security",
+      "description": "Offline password manager (KeePass format).",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "KeePassXC Team",
+      "homepage": "https://keepassxc.org/",
+      "downloadSource": "https://github.com/keepassxreboot/keepassxc/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "VCRedist"
+      ],
+      "notes": "2.8 adds native Windows ARM64 builds. Patterns accept the 2.7 'Win64' name and likely 2.8 variants; the '-LegacyWindows' MSI is never selected. If a pattern misses, the error lists the release's real file names.",
+      "aliases": [],
+      "tags": [
+        "password",
+        "security"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "keepassxreboot/keepassxc",
+        "assetPatterns": {
+          "x64": "^(?!.*(?:Legacy|arm64|aarch64))KeePassXC-[\\d.]+-.*(?:Win64|x64|x86_64|amd64)[^/]*\\.msi$",
+          "ARM64": "^(?!.*Legacy)KeePassXC-[\\d.]+-.*(?:arm64|aarch64)[^/]*\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 20,
+      "fileStem": "KeePassXC",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://keepassxc.org/docs/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "2.8.0 asset names not yet confirmed (2.7 pattern failed on Windows 2026-12-19)."
+      }
+    },
+    {
+      "id": "VeraCrypt",
+      "name": "VeraCrypt",
+      "category": "Security",
+      "description": "Disk and container encryption.",
+      "license": "Apache-2.0 / TrueCrypt License 3.0",
+      "licenseType": "FOSS",
+      "publisher": "IDRIX",
+      "homepage": "https://www.veracrypt.io/",
+      "downloadSource": "https://github.com/veracrypt/VeraCrypt/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Official 64-bit MSI from the project's GitHub releases (Launchpad links are no longer current). VeraCrypt dropped 32-bit Windows in 1.26.18. Authenticode signature recorded but not required.",
+      "aliases": [],
+      "tags": [
+        "encryption",
+        "security"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "veracrypt/VeraCrypt",
+        "assetPatterns": {
+          "x64": "^VeraCrypt_Setup_x64_[\\d.]+\\.msi$"
+        },
+        "versionRegex": "(?<ver>\\d+\\.\\d+(?:\\.\\d+)*)"
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "IDRIX"
+      },
+      "minSizeMB": 20,
+      "fileStem": "VeraCrypt",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.veracrypt.io/en/Release%20Notes.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Switched to GitHub MSI 2026-12-19 after the Launchpad URL returned HTTP 404 on Windows; asset naming VeraCrypt_Setup_x64_<ver>.msi seen on the official SourceForge mirror."
+      }
+    },
+    {
+      "id": "Gpg4win",
+      "name": "Gpg4win",
+      "category": "Security",
+      "description": "GnuPG for Windows with Kleopatra certificate manager.",
+      "license": "GPL-2.0+",
+      "licenseType": "FOSS",
+      "publisher": "g10 Code GmbH",
+      "homepage": "https://gpg4win.org/",
+      "downloadSource": "https://gpg4win.org/download.html",
+      "downloadMethod": "Official file server index",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Authenticode-signed by g10 Code (recorded). OpenPGP .sig files are published but not verified by this tool.",
+      "aliases": [
+        "GnuPG",
+        "GPG"
+      ],
+      "tags": [
+        "encryption",
+        "pgp"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://files.gpg4win.org/",
+          "pattern": "href=\"gpg4win-(?<ver>\\d+\\.\\d+\\.\\d+)\\.exe\""
+        },
+        "urls": {
+          "Any": "https://files.gpg4win.org/gpg4win-{version}.exe"
+        }
+      },
+      "allowedHosts": [
+        "files.gpg4win.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "g10 Code"
+      },
+      "minSizeMB": 20,
+      "fileStem": "Gpg4win",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://gpg4win.org/doc/en/gpg4win-compendium_35.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Wireshark",
+      "name": "Wireshark",
+      "category": "Networking",
+      "description": "Network protocol analyzer.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Wireshark Foundation",
+      "homepage": "https://www.wireshark.org/",
+      "downloadSource": "https://www.wireshark.org/download.html",
+      "downloadMethod": "Official download page + SIGNATURES file",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "Npcap (separate licence, offered by the Wireshark installer)"
+      ],
+      "notes": "Packet capture needs Npcap, which the installer offers; Npcap has its own non-FOSS licence.",
+      "aliases": [],
+      "tags": [
+        "network",
+        "packet",
+        "capture"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://www.wireshark.org/download.html",
+          "pattern": "Wireshark-(?<ver>\\d+\\.\\d+\\.\\d+)-x64\\.exe"
+        },
+        "urls": {
+          "x64": "https://2.na.dl.wireshark.org/win64/Wireshark-{version}-x64.exe",
+          "ARM64": "https://2.na.dl.wireshark.org/win64/Wireshark-{version}-arm64.exe"
+        },
+        "checksumUrl": "https://www.wireshark.org/download/SIGNATURES-{version}.txt",
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "*.wireshark.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Wireshark Foundation"
+      },
+      "minSizeMB": 50,
+      "fileStem": "Wireshark",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Nmap",
+      "name": "Nmap",
+      "category": "Networking",
+      "description": "Network discovery and security auditing.",
+      "license": "Nmap Public Source License (NPSL)",
+      "licenseType": "SourceAvailable",
+      "publisher": "Nmap Software LLC",
+      "homepage": "https://nmap.org/",
+      "downloadSource": "https://nmap.org/download.html",
+      "downloadMethod": "Official download page + digest file",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "NPSL is source-available, not OSI-approved: excluded from the FOSS default. The free Windows installer can't install Npcap silently.",
+      "aliases": [],
+      "tags": [
+        "network",
+        "scanner",
+        "security"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://nmap.org/download.html",
+          "pattern": "nmap-(?<ver>\\d+\\.\\d+)-setup\\.exe"
+        },
+        "urls": {
+          "Any": "https://nmap.org/dist/nmap-{version}-setup.exe"
+        },
+        "checksumUrls": {
+          "Any": "https://nmap.org/dist/sigs/nmap-{version}-setup.exe.digest.txt"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "nmap.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "Nmap",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "PuTTY",
+      "name": "PuTTY",
+      "category": "Networking",
+      "description": "SSH and Telnet client.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Simon Tatham",
+      "homepage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+      "downloadSource": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+      "downloadMethod": "Official sha256sums list",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "the.earth.li is the host the official PuTTY page links to.",
+      "aliases": [
+        "SSH"
+      ],
+      "tags": [
+        "ssh",
+        "terminal"
+      ],
+      "resolver": "PuTTY",
+      "resolverConfig": {
+        "checksumUrl": "https://the.earth.li/~sgtatham/putty/latest/sha256sums",
+        "baseUrl": "https://the.earth.li/~sgtatham/putty/{0}/",
+        "patterns": {
+          "x64": "^w64/putty-64bit-(?<ver>[\\d.]+)-installer\\.msi$",
+          "ARM64": "^wa64/putty-arm64-(?<ver>[\\d.]+)-installer\\.msi$",
+          "x86": "^w32/putty-(?<ver>[\\d.]+)-installer\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "the.earth.li"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "Simon Tatham"
+      },
+      "minSizeMB": 1,
+      "fileStem": "PuTTY",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "WinSCP",
+      "name": "WinSCP",
+      "category": "Networking",
+      "description": "SFTP, SCP, FTP, WebDAV and S3 client.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Martin Prikryl",
+      "homepage": "https://winscp.net/",
+      "downloadSource": "https://winscp.net/eng/downloads.php",
+      "downloadMethod": "Official downloads page + release ReadMe checksum",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "sftp",
+        "ftp",
+        "scp"
+      ],
+      "resolver": "WinSCP",
+      "resolverConfig": {
+        "versionPage": "https://winscp.net/eng/downloads.php",
+        "readMeUrl": "https://winscp.net/download/WinSCP-{0}-ReadMe.txt",
+        "downloadPage": "https://winscp.net/download/WinSCP-{0}-Setup.exe/download"
+      },
+      "allowedHosts": [
+        "winscp.net",
+        "*.winscp.net"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "Martin Prikryl"
+      },
+      "minSizeMB": 5,
+      "fileStem": "WinSCP",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART /CURRENTUSER",
+        "requiresAdmin": false,
+        "docsUrl": "https://winscp.net/eng/docs/installation#automating_installation"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "AngryIPScanner",
+      "name": "Angry IP Scanner",
+      "category": "Networking",
+      "description": "Fast network IP and port scanner.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Anton Keks",
+      "homepage": "https://angryip.org/",
+      "downloadSource": "https://github.com/angryip/ipscan/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Bundles its own Java runtime in recent versions.",
+      "aliases": [
+        "ipscan"
+      ],
+      "tags": [
+        "network",
+        "scanner"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "angryip/ipscan",
+        "assetPatterns": {
+          "Any": "^ipscan-[\\d.]+-setup\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "ipscan",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Bruno",
+      "name": "Bruno",
+      "category": "API Tools",
+      "description": "Offline-first, Git-friendly API client.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Bruno Software Inc.",
+      "homepage": "https://www.usebruno.com/",
+      "downloadSource": "https://github.com/usebruno/bruno/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "NSIS (electron-builder) installer.",
+      "aliases": [],
+      "tags": [
+        "api",
+        "rest",
+        "http"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "usebruno/bruno",
+        "assetPatterns": {
+          "x64": "^bruno_[\\d.]+_x64_win\\.exe$",
+          "ARM64": "^bruno_[\\d.]+_arm64_win\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 50,
+      "fileStem": "Bruno",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": false,
+        "docsUrl": "https://www.electron.build/nsis"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (Chocolatey + SourceForge mirror listings 3.x); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "Insomnia",
+      "name": "Insomnia",
+      "category": "API Tools",
+      "description": "API client for REST, GraphQL and gRPC.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Kong Inc.",
+      "homepage": "https://insomnia.rest/",
+      "downloadSource": "https://github.com/Kong/insomnia/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Some features need a Kong account.",
+      "aliases": [],
+      "tags": [
+        "api",
+        "rest",
+        "graphql"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "Kong/insomnia",
+        "assetPatterns": {
+          "x64": "^Insomnia\\.Core-[\\d.]+\\.exe$"
+        },
+        "versionRegex": "(?<ver>\\d+\\.\\d+\\.\\d+)"
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 50,
+      "fileStem": "Insomnia",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Postman",
+      "name": "Postman",
+      "category": "API Tools",
+      "description": "API platform and client.",
+      "license": "Proprietary (Postman Terms)",
+      "licenseType": "Freeware",
+      "publisher": "Postman, Inc.",
+      "homepage": "https://www.postman.com/",
+      "downloadSource": "https://www.postman.com/downloads/",
+      "downloadMethod": "Official latest-download permalink",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Freeware with account requirements for most features.",
+      "aliases": [],
+      "tags": [
+        "api",
+        "rest"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://dl.pstmn.io/download/latest/win64"
+        },
+        "extension": "exe"
+      },
+      "allowedHosts": [
+        "dl.pstmn.io",
+        "*.pstmn.io"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Postman"
+      },
+      "minSizeMB": 80,
+      "fileStem": "Postman",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "DBeaver",
+      "name": "DBeaver Community",
+      "category": "Databases",
+      "description": "Universal database tool.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "DBeaver Corp",
+      "homepage": "https://dbeaver.io/",
+      "downloadSource": "https://github.com/dbeaver/dbeaver/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Includes a bundled JRE.",
+      "aliases": [
+        "DBeaverCE"
+      ],
+      "tags": [
+        "database",
+        "sql"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "dbeaver/dbeaver",
+        "assetPatterns": {
+          "x64": "^dbeaver-ce-[\\d.]+-(?:windows-x86_64|x86_64-setup)\\.exe$",
+          "ARM64": "^dbeaver-ce-[\\d.]+-windows-aarch64\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 80,
+      "fileStem": "DBeaverCE",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "dbeaver-ce-26.0.3-windows-x86_64.exe and -windows-aarch64.exe seen in public listings of the official GitHub release; old '-x86_64-setup.exe' name failed on Windows 2026-12-19."
+      }
+    },
+    {
+      "id": "HeidiSQL",
+      "name": "HeidiSQL",
+      "category": "Databases",
+      "description": "Client for MariaDB, MySQL, SQL Server, PostgreSQL and SQLite.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Ansgar Becker",
+      "homepage": "https://www.heidisql.com/",
+      "downloadSource": "https://github.com/HeidiSQL/HeidiSQL/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "database",
+        "mysql",
+        "sql"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "HeidiSQL/HeidiSQL",
+        "assetPatterns": {
+          "x64": "^HeidiSQL_[\\d.]+_Setup\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "HeidiSQL",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART",
+        "requiresAdmin": true,
+        "docsUrl": "https://jrsoftware.org/ishelp/topic_setupcmdline.htm"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (Chocolatey 12.23 / winget 12.15 installer URLs); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "DBBrowserSQLite",
+      "name": "DB Browser for SQLite",
+      "category": "Databases",
+      "description": "Visual editor for SQLite databases.",
+      "license": "MPL-2.0 / GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "sqlitebrowser team",
+      "homepage": "https://sqlitebrowser.org/",
+      "downloadSource": "https://github.com/sqlitebrowser/sqlitebrowser/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "sqlitebrowser",
+        "DB4S"
+      ],
+      "tags": [
+        "database",
+        "sqlite"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "sqlitebrowser/sqlitebrowser",
+        "assetPatterns": {
+          "x64": "^DB\\.Browser\\.for\\.SQLite-v?[\\d.]+-win64\\.msi$",
+          "x86": "^DB\\.Browser\\.for\\.SQLite-v?[\\d.]+-win32\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "DBBrowserForSQLite",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "MongoDBCompass",
+      "name": "MongoDB Compass",
+      "category": "Databases",
+      "description": "GUI for MongoDB.",
+      "license": "SSPL-1.0",
+      "licenseType": "SourceAvailable",
+      "publisher": "MongoDB, Inc.",
+      "homepage": "https://www.mongodb.com/products/tools/compass",
+      "downloadSource": "https://github.com/mongodb-js/compass/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "SSPL is not OSI-approved: excluded from the FOSS default.",
+      "aliases": [
+        "Compass"
+      ],
+      "tags": [
+        "database",
+        "mongodb"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "mongodb-js/compass",
+        "assetPatterns": {
+          "x64": "^mongodb-compass-[\\d.]+-win32-x64\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 80,
+      "fileStem": "MongoDBCompass",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "PostgreSQL",
+      "name": "PostgreSQL (EDB installer)",
+      "category": "Databases",
+      "description": "Relational database server.",
+      "license": "PostgreSQL License",
+      "licenseType": "FOSS",
+      "publisher": "PostgreSQL Global Development Group / EDB",
+      "homepage": "https://www.postgresql.org/",
+      "downloadSource": "https://www.postgresql.org/download/windows/",
+      "downloadMethod": "Manual (EDB-hosted installer, version picker)",
+      "distribution": "Manual",
+      "packageType": "exe",
+      "status": "ManualOnly",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "The Windows installers linked by postgresql.org are hosted by EDB behind a version selector; download manually.",
+      "aliases": [
+        "Postgres"
+      ],
+      "tags": [
+        "database",
+        "sql",
+        "server"
+      ],
+      "resolver": "Manual",
+      "resolverConfig": {},
+      "allowedHosts": [
+        "*.enterprisedb.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "PostgreSQL",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      },
+      "manualLinks": [
+        {
+          "label": "PostgreSQL for Windows",
+          "url": "https://www.postgresql.org/download/windows/"
+        },
+        {
+          "label": "EDB installers (linked from postgresql.org)",
+          "url": "https://www.enterprisedb.com/downloads/postgres-postgresql-downloads"
+        }
+      ]
+    },
+    {
+      "id": "MySQLWorkbench",
+      "name": "MySQL Workbench",
+      "category": "Databases",
+      "description": "Visual tool for MySQL.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Oracle Corporation",
+      "homepage": "https://www.mysql.com/products/workbench/",
+      "downloadSource": "https://dev.mysql.com/downloads/workbench/",
+      "downloadMethod": "Manual (Oracle download page)",
+      "distribution": "Manual",
+      "packageType": "msi",
+      "status": "ManualOnly",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "VCRedist"
+      ],
+      "notes": "Download from dev.mysql.com (an Oracle account is optional).",
+      "aliases": [],
+      "tags": [
+        "database",
+        "mysql"
+      ],
+      "resolver": "Manual",
+      "resolverConfig": {},
+      "allowedHosts": [
+        "dev.mysql.com",
+        "cdn.mysql.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "MySQLWorkbench",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      },
+      "manualLinks": [
+        {
+          "label": "MySQL Workbench downloads",
+          "url": "https://dev.mysql.com/downloads/workbench/"
+        }
+      ]
+    },
+    {
+      "id": "Git",
+      "name": "Git for Windows",
+      "category": "DevOps",
+      "description": "Git version control with Git Bash.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Git for Windows project",
+      "homepage": "https://gitforwindows.org/",
+      "downloadSource": "https://github.com/git-for-windows/git/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "32-bit Git for Windows is being phased out upstream.",
+      "aliases": [
+        "GitForWindows"
+      ],
+      "tags": [
+        "git",
+        "vcs",
+        "scm"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "git-for-windows/git",
+        "assetPatterns": {
+          "x64": "^Git-[\\d.]+-64-bit\\.exe$",
+          "ARM64": "^Git-[\\d.]+-arm64\\.exe$",
+          "x86": "^Git-[\\d.]+-32-bit\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "Johannes Schindelin"
+      },
+      "minSizeMB": 40,
+      "fileStem": "Git",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORESTART /NOCANCEL /SP-",
+        "requiresAdmin": true,
+        "docsUrl": "https://github.com/git-for-windows/git/wiki/Silent-or-Unattended-Installation"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "GitHubCLI",
+      "name": "GitHub CLI",
+      "category": "DevOps",
+      "description": "GitHub on the command line.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "GitHub, Inc.",
+      "homepage": "https://cli.github.com/",
+      "downloadSource": "https://github.com/cli/cli/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "gh"
+      ],
+      "tags": [
+        "git",
+        "github",
+        "cli"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "cli/cli",
+        "assetPatterns": {
+          "x64": "^gh_[\\d.]+_windows_amd64\\.msi$",
+          "ARM64": "^gh_[\\d.]+_windows_arm64\\.msi$",
+          "x86": "^gh_[\\d.]+_windows_386\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 5,
+      "fileStem": "GitHubCLI",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (Chocolatey gh 2.9x windows_amd64.msi URLs (x64 only)); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "PodmanDesktop",
+      "name": "Podman Desktop",
+      "category": "DevOps",
+      "description": "Container and Kubernetes desktop UI.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "Podman Desktop project (Red Hat)",
+      "homepage": "https://podman-desktop.io/",
+      "downloadSource": "https://github.com/podman-desktop/podman-desktop/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "WSL 2 (Windows feature)"
+      ],
+      "notes": "Podman itself runs in a WSL2 machine that Podman Desktop sets up after installation (needs network). The airgap variant is not selected.",
+      "aliases": [
+        "Podman"
+      ],
+      "tags": [
+        "containers",
+        "docker",
+        "kubernetes"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "podman-desktop/podman-desktop",
+        "assetPatterns": {
+          "x64": "^podman-desktop-[\\d.]+-setup-x64\\.exe$",
+          "ARM64": "^podman-desktop-[\\d.]+-setup-arm64\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 80,
+      "fileStem": "PodmanDesktop",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": false,
+        "docsUrl": "https://podman-desktop.io/docs/installation/windows-install"
+      },
+      "sourceCheck": {
+        "status": "AssetNameCrossChecked",
+        "date": "2026-12-19",
+        "method": "Asset file names cross-checked on 2026-12-19 against public release listings (winget/Chocolatey installer URLs; repo moved from containers/ to podman-desktop/); not yet resolved live by the tool."
+      }
+    },
+    {
+      "id": "DockerDesktop",
+      "name": "Docker Desktop",
+      "category": "DevOps",
+      "description": "Docker engine and tooling for Windows.",
+      "license": "Proprietary (Docker Subscription Service Agreement)",
+      "licenseType": "Commercial",
+      "publisher": "Docker Inc.",
+      "homepage": "https://www.docker.com/products/docker-desktop/",
+      "downloadSource": "https://docs.docker.com/desktop/setup/install/windows-install/",
+      "downloadMethod": "Official installer permalink",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "WSL 2 (Windows feature)"
+      ],
+      "notes": "Free for personal use, education and small businesses; larger organisations need a paid subscription.",
+      "aliases": [
+        "Docker"
+      ],
+      "tags": [
+        "containers",
+        "docker"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe",
+          "ARM64": "https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe"
+        },
+        "extension": "exe"
+      },
+      "allowedHosts": [
+        "desktop.docker.com",
+        "*.docker.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Docker"
+      },
+      "minSizeMB": 300,
+      "fileStem": "DockerDesktop",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": "https://docs.docker.com/desktop/setup/install/windows-install/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Terraform",
+      "name": "Terraform",
+      "category": "DevOps",
+      "description": "Infrastructure as code.",
+      "license": "Business Source License 1.1",
+      "licenseType": "SourceAvailable",
+      "publisher": "HashiCorp",
+      "homepage": "https://www.terraform.io/",
+      "downloadSource": "https://developer.hashicorp.com/terraform/install",
+      "downloadMethod": "HashiCorp releases API + SHA256SUMS",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "BUSL is source-available, not OSI-approved. OpenTofu is the MPL-licensed fork. Portable ZIP containing terraform.exe.",
+      "aliases": [],
+      "tags": [
+        "iac",
+        "cloud"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "JsonPath",
+          "url": "https://api.releases.hashicorp.com/v1/releases/terraform/latest",
+          "path": "version"
+        },
+        "urls": {
+          "x64": "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_windows_amd64.zip",
+          "ARM64": "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_windows_arm64.zip",
+          "x86": "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_windows_386.zip"
+        },
+        "checksumUrl": "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_SHA256SUMS",
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "releases.hashicorp.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "terraform",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Kubectl",
+      "name": "kubectl",
+      "category": "DevOps",
+      "description": "Kubernetes command-line tool.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Kubernetes Authors",
+      "homepage": "https://kubernetes.io/",
+      "downloadSource": "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/",
+      "downloadMethod": "dl.k8s.io stable.txt + .sha256",
+      "distribution": "Portable",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Single portable executable (not an installer, not Authenticode-signed). Copy it to a folder on PATH.",
+      "aliases": [
+        "Kubernetes"
+      ],
+      "tags": [
+        "kubernetes",
+        "cli"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Text",
+          "url": "https://dl.k8s.io/release/stable.txt"
+        },
+        "urls": {
+          "x64": "https://dl.k8s.io/release/{tag}/bin/windows/amd64/kubectl.exe",
+          "ARM64": "https://dl.k8s.io/release/{tag}/bin/windows/arm64/kubectl.exe",
+          "x86": "https://dl.k8s.io/release/{tag}/bin/windows/386/kubectl.exe"
+        },
+        "checksumUrls": {
+          "x64": "https://dl.k8s.io/release/{tag}/bin/windows/amd64/kubectl.exe.sha256",
+          "ARM64": "https://dl.k8s.io/release/{tag}/bin/windows/arm64/kubectl.exe.sha256",
+          "x86": "https://dl.k8s.io/release/{tag}/bin/windows/386/kubectl.exe.sha256"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "dl.k8s.io",
+        "*.k8s.io"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 20,
+      "fileStem": "kubectl",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Helm",
+      "name": "Helm",
+      "category": "DevOps",
+      "description": "Kubernetes package manager.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Helm Authors (CNCF)",
+      "homepage": "https://helm.sh/",
+      "downloadSource": "https://github.com/helm/helm/releases",
+      "downloadMethod": "GitHub release tag + get.helm.sh + .sha256sum",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Portable ZIP containing helm.exe.",
+      "aliases": [],
+      "tags": [
+        "kubernetes",
+        "cli"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "GitHubLatest",
+          "repo": "helm/helm"
+        },
+        "urls": {
+          "x64": "https://get.helm.sh/helm-{tag}-windows-amd64.zip",
+          "ARM64": "https://get.helm.sh/helm-{tag}-windows-arm64.zip"
+        },
+        "checksumUrls": {
+          "x64": "https://get.helm.sh/helm-{tag}-windows-amd64.zip.sha256sum",
+          "ARM64": "https://get.helm.sh/helm-{tag}-windows-arm64.zip.sha256sum"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "get.helm.sh"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "helm",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "JMeter",
+      "name": "Apache JMeter",
+      "category": "Testing and Automation",
+      "description": "Load and performance testing.",
+      "license": "Apache-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Apache Software Foundation",
+      "homepage": "https://jmeter.apache.org/",
+      "downloadSource": "https://jmeter.apache.org/download_jmeter.cgi",
+      "downloadMethod": "Official download page + SHA-512",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [
+        "TemurinJDK"
+      ],
+      "notes": "Portable ZIP; requires a JDK.",
+      "aliases": [
+        "ApacheJMeter"
+      ],
+      "tags": [
+        "testing",
+        "load",
+        "performance"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://jmeter.apache.org/download_jmeter.cgi",
+          "pattern": "apache-jmeter-(?<ver>\\d+\\.\\d+(?:\\.\\d+)?)\\.zip"
+        },
+        "urls": {
+          "Any": "https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-{version}.zip"
+        },
+        "checksumUrls": {
+          "Any": "https://downloads.apache.org/jmeter/binaries/apache-jmeter-{version}.zip.sha512"
+        },
+        "checksumAlgorithm": "SHA512"
+      },
+      "allowedHosts": [
+        "dlcdn.apache.org",
+        "downloads.apache.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 50,
+      "fileStem": "apache-jmeter",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "k6",
+      "name": "Grafana k6",
+      "category": "Testing and Automation",
+      "description": "Load testing tool scripted in JavaScript.",
+      "license": "AGPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Grafana Labs",
+      "homepage": "https://k6.io/",
+      "downloadSource": "https://github.com/grafana/k6/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "K6"
+      ],
+      "tags": [
+        "testing",
+        "load"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "grafana/k6",
+        "assetPatterns": {
+          "x64": "^k6-v[\\d.]+-windows-amd64\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "k6",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "AutoHotkey",
+      "name": "AutoHotkey v2",
+      "category": "Testing and Automation",
+      "description": "Scripting language for Windows automation and hotkeys.",
+      "license": "GPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "AutoHotkey Foundation",
+      "homepage": "https://www.autohotkey.com/",
+      "downloadSource": "https://github.com/AutoHotkey/AutoHotkey/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "AHK"
+      ],
+      "tags": [
+        "automation",
+        "scripting"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "AutoHotkey/AutoHotkey",
+        "assetPatterns": {
+          "Any": "^AutoHotkey_[\\d.]+_setup\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 1,
+      "fileStem": "AutoHotkey",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.autohotkey.com/docs/v2/Program.htm"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "PowerToys",
+      "name": "Microsoft PowerToys",
+      "category": "Windows Administration",
+      "description": "Power-user utilities for Windows.",
+      "license": "MIT",
+      "licenseType": "FOSS",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://github.com/microsoft/PowerToys",
+      "downloadSource": "https://github.com/microsoft/PowerToys/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [
+        "MicrosoftPowerToys"
+      ],
+      "tags": [
+        "utilities",
+        "windows"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "microsoft/PowerToys",
+        "assetPatterns": {
+          "x64": "^PowerToysUserSetup-[\\d.]+-x64\\.exe$",
+          "ARM64": "^PowerToysUserSetup-[\\d.]+-arm64\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "O=Microsoft Corporation"
+      },
+      "minSizeMB": 100,
+      "fileStem": "PowerToysUserSetup",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/quiet /norestart",
+        "requiresAdmin": false,
+        "docsUrl": "https://learn.microsoft.com/windows/powertoys/install"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "SysinternalsSuite",
+      "name": "Sysinternals Suite",
+      "category": "Windows Administration",
+      "description": "Process Explorer, Autoruns, ProcMon and other troubleshooting tools.",
+      "license": "Proprietary (Sysinternals Software License Terms)",
+      "licenseType": "Freeware",
+      "publisher": "Microsoft Corporation",
+      "homepage": "https://learn.microsoft.com/sysinternals/",
+      "downloadSource": "https://learn.microsoft.com/sysinternals/downloads/sysinternals-suite",
+      "downloadMethod": "Official ZIP permalink",
+      "distribution": "Portable",
+      "packageType": "zip",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Portable ZIP. The tools inside are Microsoft-signed; the ZIP itself has no checksum or signature.",
+      "aliases": [
+        "Sysinternals"
+      ],
+      "tags": [
+        "admin",
+        "troubleshooting"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+          "ARM64": "https://download.sysinternals.com/files/SysinternalsSuite-ARM64.zip",
+          "x86": "https://download.sysinternals.com/files/SysinternalsSuite.zip"
+        },
+        "extension": "zip"
+      },
+      "allowedHosts": [
+        "download.sysinternals.com",
+        "*.microsoft.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 20,
+      "fileStem": "SysinternalsSuite",
+      "install": null,
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Everything",
+      "name": "Everything Search",
+      "category": "Windows Administration",
+      "description": "Instant file-name search for NTFS volumes.",
+      "license": "Proprietary freeware (voidtools licence)",
+      "licenseType": "Freeware",
+      "publisher": "voidtools",
+      "homepage": "https://www.voidtools.com/",
+      "downloadSource": "https://www.voidtools.com/downloads/",
+      "downloadMethod": "Official downloads page (version scraped)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Classified as freeware (licence not verified as OSI-approved). No ARM64 installer for 1.4; x64 runs under emulation on Windows 11.",
+      "aliases": [
+        "EverythingSearch",
+        "voidtools"
+      ],
+      "tags": [
+        "search",
+        "files"
+      ],
+      "resolver": "PageScrape",
+      "resolverConfig": {
+        "pageUrl": "https://www.voidtools.com/downloads/",
+        "baseUrl": "https://www.voidtools.com",
+        "patterns": {
+          "x64": "(?<path>(?:https://www\\.voidtools\\.com)?/?Everything-(?<ver>\\d+(?:\\.\\d+){3})\\.x64-Setup\\.exe)",
+          "x86": "(?<path>(?:https://www\\.voidtools\\.com)?/?Everything-(?<ver>\\d+(?:\\.\\d+){3})\\.x86-Setup\\.exe)"
+        }
+      },
+      "allowedHosts": [
+        "www.voidtools.com",
+        "voidtools.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "voidtools"
+      },
+      "minSizeMB": 1,
+      "fileStem": "Everything",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://www.voidtools.com/support/everything/installing_everything/"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "LibreOffice",
+      "name": "LibreOffice",
+      "category": "Productivity",
+      "description": "Office suite (Writer, Calc, Impress...).",
+      "license": "MPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "The Document Foundation",
+      "homepage": "https://www.libreoffice.org/",
+      "downloadSource": "https://www.libreoffice.org/download/download-libreoffice/",
+      "downloadMethod": "TDF stable directory + mirror checksum",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Served through TDF's mirror network: checksum and TDF signature are both mandatory. Picks the newest 'stable' (Fresh) branch.",
+      "aliases": [],
+      "tags": [
+        "office",
+        "documents",
+        "spreadsheet"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/",
+          "pattern": "href=\"(?<ver>\\d+\\.\\d+\\.\\d+)/\""
+        },
+        "urls": {
+          "x64": "https://download.documentfoundation.org/libreoffice/stable/{version}/win/x86_64/LibreOffice_{version}_Win_x86-64.msi",
+          "ARM64": "https://download.documentfoundation.org/libreoffice/stable/{version}/win/aarch64/LibreOffice_{version}_Win_aarch64.msi"
+        },
+        "checksumUrls": {
+          "x64": "https://download.documentfoundation.org/libreoffice/stable/{version}/win/x86_64/LibreOffice_{version}_Win_x86-64.msi.sha256",
+          "ARM64": "https://download.documentfoundation.org/libreoffice/stable/{version}/win/aarch64/LibreOffice_{version}_Win_aarch64.msi.sha256"
+        },
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "*"
+      ],
+      "signature": {
+        "required": true,
+        "subjectPattern": "The Document Foundation"
+      },
+      "minSizeMB": 200,
+      "fileStem": "LibreOffice",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://wiki.documentfoundation.org/Deployment_and_Migration"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Thunderbird",
+      "name": "Mozilla Thunderbird",
+      "category": "Productivity",
+      "description": "Email, calendar and chat client.",
+      "license": "MPL-2.0",
+      "licenseType": "FOSS",
+      "publisher": "MZLA Technologies Corporation",
+      "homepage": "https://www.thunderbird.net/",
+      "downloadSource": "https://archive.mozilla.org/pub/thunderbird/releases/",
+      "downloadMethod": "Mozilla product-details API + release archive",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "email",
+        "calendar"
+      ],
+      "resolver": "Mozilla",
+      "resolverConfig": {
+        "versionUrl": "https://product-details.mozilla.org/1.0/thunderbird_versions.json",
+        "versionKey": "LATEST_THUNDERBIRD_VERSION",
+        "archiveBase": "https://archive.mozilla.org/pub/thunderbird/releases/",
+        "fileTemplate": "Thunderbird Setup {version}.exe",
+        "language": "en-US",
+        "platforms": {
+          "x64": "win64",
+          "x86": "win32"
+        }
+      },
+      "allowedHosts": [
+        "archive.mozilla.org",
+        "*.mozilla.net",
+        "*.mozilla.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": "Mozilla|MZLA"
+      },
+      "minSizeMB": 40,
+      "fileStem": "Thunderbird",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/S",
+        "requiresAdmin": true,
+        "docsUrl": "https://firefox-source-docs.mozilla.org/browser/installer/windows/installer/FullConfig.html"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "SumatraPDF",
+      "name": "SumatraPDF",
+      "category": "Productivity",
+      "description": "Lightweight PDF, EPUB and comic reader.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Krzysztof Kowalczyk",
+      "homepage": "https://www.sumatrapdfreader.org/",
+      "downloadSource": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+      "downloadMethod": "Official download page (version scraped)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64",
+        "x86"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "pdf",
+        "reader"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "Regex",
+          "url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+          "pattern": "SumatraPDF-(?<ver>\\d+\\.\\d+(?:\\.\\d+)?)-64-install\\.exe"
+        },
+        "urls": {
+          "x64": "https://www.sumatrapdfreader.org/dl/rel/{version}/SumatraPDF-{version}-64-install.exe",
+          "ARM64": "https://www.sumatrapdfreader.org/dl/rel/{version}/SumatraPDF-{version}-arm64-install.exe",
+          "x86": "https://www.sumatrapdfreader.org/dl/rel/{version}/SumatraPDF-{version}-install.exe"
+        }
+      },
+      "allowedHosts": [
+        "www.sumatrapdfreader.org",
+        "*.sumatrapdfreader.org"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 3,
+      "fileStem": "SumatraPDF",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": "https://www.sumatrapdfreader.org/docs/Command-line-arguments"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "ShareX",
+      "name": "ShareX",
+      "category": "Productivity",
+      "description": "Screen capture, recording and file sharing.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "ShareX Team",
+      "homepage": "https://getsharex.com/",
+      "downloadSource": "https://github.com/ShareX/ShareX/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "screenshot",
+        "capture"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "ShareX/ShareX",
+        "assetPatterns": {
+          "x64": "^ShareX-[\\d.]+-setup(?:-x64)?\\.exe$",
+          "ARM64": "^ShareX-[\\d.]+-setup-arm64\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "ShareX",
+      "install": {
+        "type": "exe",
+        "silentArgs": "/VERYSILENT /NORUN",
+        "requiresAdmin": true,
+        "docsUrl": "https://getsharex.com/docs/command-line-arguments"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "2026-12-19: v22.5.0 names the installer ShareX-<ver>-setup-x64.exe; the pattern accepts old and new names. No ARM64 installer in 22.5.0 (ARM64 PCs fall back to x64)."
+      }
+    },
+    {
+      "id": "Flameshot",
+      "name": "Flameshot",
+      "category": "Productivity",
+      "description": "Screenshot tool with annotation.",
+      "license": "GPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Flameshot contributors",
+      "homepage": "https://flameshot.org/",
+      "downloadSource": "https://github.com/flameshot-org/flameshot/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "msi",
+      "status": "Available",
+      "architectures": [
+        "x64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "screenshot"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "flameshot-org/flameshot",
+        "assetPatterns": {
+          "x64": "^Flameshot-[\\d.]+-win64\\.msi$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 10,
+      "fileStem": "Flameshot",
+      "install": {
+        "type": "msi",
+        "silentArgs": "/qn /norestart",
+        "requiresAdmin": true,
+        "docsUrl": "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options"
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Joplin",
+      "name": "Joplin",
+      "category": "Productivity",
+      "description": "Note-taking app with Markdown and sync.",
+      "license": "AGPL-3.0",
+      "licenseType": "FOSS",
+      "publisher": "Laurent Cozic",
+      "homepage": "https://joplinapp.org/",
+      "downloadSource": "https://github.com/laurent22/joplin/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "",
+      "aliases": [],
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "laurent22/joplin",
+        "assetPatterns": {
+          "Any": "^Joplin-Setup-[\\d.]+\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 100,
+      "fileStem": "Joplin",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    },
+    {
+      "id": "Obsidian",
+      "name": "Obsidian",
+      "category": "Productivity",
+      "description": "Markdown knowledge base.",
+      "license": "Proprietary (Obsidian Terms of Service)",
+      "licenseType": "Freeware",
+      "publisher": "Dynalist Inc.",
+      "homepage": "https://obsidian.md/",
+      "downloadSource": "https://github.com/obsidianmd/obsidian-releases/releases/latest",
+      "downloadMethod": "Official GitHub releases (API)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "Any"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Free for personal use; commercial licence for business use.",
+      "aliases": [],
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "resolver": "GitHubRelease",
+      "resolverConfig": {
+        "repo": "obsidianmd/obsidian-releases",
+        "assetPatterns": {
+          "Any": "^Obsidian-[\\d.]+\\.exe$"
+        }
+      },
+      "allowedHosts": [
+        "github.com",
+        "*.githubusercontent.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 100,
+      "fileStem": "Obsidian",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": ""
+      },
+      "sourceCheck": {
+        "status": "NotChecked",
+        "date": "",
+        "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="we-key" content="__WE_KEY__">
+<meta name="color-scheme" content="light dark">
+<title>WindowsEssentials</title>
+<style nonce="__WE_NONCE__">
+:root {
+  --bg: #f4f6fa; --panel: #ffffff; --panel2: #f8fafc; --text: #111827; --muted: #5b6474; --line: #e3e7ee;
+  --accent: #0b63ce; --accent-weak: #e6f0fc; --accent-text: #ffffff;
+  --ok: #138a43; --ok-weak: #e3f5ea; --warn: #a15c00; --warn-weak: #fff3dc; --err: #c42b1c; --err-weak: #fde8e6;
+  --info: #5b4ec8; --info-weak: #eeebfc; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
+  --radius: 12px; --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1218; --panel: #171b23; --panel2: #1c212b; --text: #e8ebf1; --muted: #9aa3b2; --line: #2a303c;
+    --accent: #4c9bf0; --accent-weak: #1b2a3f; --accent-text: #08111f;
+    --ok: #46c37b; --ok-weak: #14291e; --warn: #e2a443; --warn-weak: #2e2412; --err: #f07167; --err-weak: #331a18;
+    --info: #a79bff; --info-weak: #221f3a; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px 20px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; letter-spacing: .1px; }
+.logo { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #1677e6, #5b4ec8); color: #fff; }
+.logo svg { width: 18px; height: 18px; }
+.ver { font-weight: 500; font-size: 12px; color: var(--muted); padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-weak); border-color: transparent; }
+.chip.warn { color: var(--warn); background: var(--warn-weak); border-color: transparent; }
+.chip button { all: unset; cursor: pointer; text-decoration: underline; }
+.spacer { flex: 1; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--panel); cursor: pointer; font-weight: 550; white-space: nowrap; transition: background .12s, border-color .12s, transform .05s; }
+.btn:hover { background: var(--panel2); border-color: color-mix(in srgb, var(--line) 60%, var(--muted)); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.danger { color: var(--err); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.ghost:hover { background: var(--panel2); }
+.btn.small { height: 28px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.btn svg, .ico svg { width: 16px; height: 16px; flex: none; }
+.ico { display: inline-flex; }
+
+/* layout */
+.layout { display: grid; grid-template-columns: 270px 1fr; gap: 18px; padding: 18px 20px 110px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static !important; } }
+.side { position: sticky; top: 70px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.search { position: relative; }
+.search input { width: 100%; height: 38px; padding: 0 12px 0 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); outline: none; }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); }
+.search > .ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); line-height: 0; pointer-events: none; }
+.nav { padding: 6px; }
+.nav h3, .filters h3 { margin: 8px 10px 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); font-weight: 650; }
+.nav button { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.nav button:hover { background: var(--panel2); }
+.nav button.active { background: var(--accent-weak); color: var(--accent); font-weight: 600; }
+.nav button .n { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.filters { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
+.check { display: flex; align-items: flex-start; gap: 9px; padding: 6px 2px; cursor: pointer; user-select: none; }
+.check input { margin-top: 2px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.check small { display: block; color: var(--muted); font-size: 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 2px; }
+.seg button { all: unset; cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line); color: var(--muted); }
+.seg button.on { background: var(--accent-weak); color: var(--accent); border-color: transparent; font-weight: 600; }
+
+/* list */
+.listhead { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; flex-wrap: wrap; }
+.listhead h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.listhead .count { color: var(--muted); }
+.notice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+.notice.info { background: var(--accent-weak); }
+.notice.warn { background: var(--warn-weak); color: var(--warn); }
+.notice.err { background: var(--err-weak); color: var(--err); }
+.apps { display: flex; flex-direction: column; gap: 8px; }
+.group-title { margin: 14px 4px 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); font-weight: 650; }
+.app { display: grid; grid-template-columns: 22px 40px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .12s, box-shadow .12s; }
+.app:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.app.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.app.dim { opacity: .62; }
+.app input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+.app input[type=checkbox]:disabled { cursor: not-allowed; }
+.avatar { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff;
+  background: hsl(var(--h, 210) 55% 48%); }
+.app .title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.app .title b { font-size: 14.5px; font-weight: 620; }
+.app .desc { color: var(--muted); font-size: 13px; margin-top: 1px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); }
+.badge.foss { color: var(--ok); background: var(--ok-weak); border-color: transparent; }
+.badge.free { color: var(--warn); background: var(--warn-weak); border-color: transparent; }
+.badge.ok { color: var(--ok); background: var(--ok-weak); border-color: transparent; }
+.badge.warn { color: var(--warn); background: var(--warn-weak); border-color: transparent; }
+.badge.err { color: var(--err); background: var(--err-weak); border-color: transparent; }
+.badge.info { color: var(--info); background: var(--info-weak); border-color: transparent; }
+.badge svg { width: 12px; height: 12px; }
+.actions { display: flex; gap: 6px; align-items: center; }
+.empty { text-align: center; padding: 50px 20px; color: var(--muted); }
+
+/* action bar */
+.actionbar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(16,24,40,.18); min-width: min(760px, calc(100vw - 30px)); max-width: calc(100vw - 30px); }
+.actionbar .info { flex: 1; min-width: 0; }
+.actionbar .info b { font-size: 14.5px; }
+.actionbar .info .muted { font-size: 12.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runpill { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; }
+
+/* progress */
+.bar { height: 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #5b4ec8)); border-radius: 99px; transition: width .3s; }
+.bar.indet > i { width: 35% !important; animation: indet 1.2s ease-in-out infinite; }
+@keyframes indet { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+.spin { display: inline-block; vertical-align: middle; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent-weak); border-top-color: var(--accent); animation: rot .8s linear infinite; flex: none; }
+@keyframes rot { to { transform: rotate(360deg); } }
+
+/* dialogs */
+dialog { border: 1px solid var(--line); border-radius: 16px; padding: 0; background: var(--panel); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 40px); }
+dialog.narrow { width: min(560px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgba(10, 14, 22, .45); backdrop-filter: blur(2px); }
+.dlg { display: flex; flex-direction: column; max-height: calc(100vh - 42px); }
+.dlg header { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.dlg header h2 { margin: 0; font-size: 17px; font-weight: 650; flex: 1; }
+.dlg .body { padding: 16px 20px; overflow: auto; }
+.dlg footer { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field label { font-weight: 600; }
+.field .row { display: flex; gap: 8px; }
+.field input[type=text], .field input[type=password] { flex: 1; height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); outline: none; }
+.field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); }
+.section { padding: 14px 0; border-top: 1px solid var(--line); }
+.section:first-child { border-top: 0; padding-top: 0; }
+.section h3 { margin: 0 0 10px; font-size: 14.5px; }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; word-break: break-word; }
+details summary { cursor: pointer; color: var(--accent); }
+ol.steps { margin: 8px 0 0; padding-left: 20px; }
+.subhead { margin: 16px 0 8px; font-size: 13.5px; }
+.nav .navsep { height: 1px; background: var(--line); margin: 6px 8px; }
+.manual-intro { margin: 0 2px 16px; color: var(--muted); max-width: 900px; }
+.mcard { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+.mcard h3 { margin: 0; font-size: 15px; }
+.mcard .why { margin: 6px 0 10px; color: var(--muted); font-size: 13px; }
+.mlinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.mlinks a.btn { text-decoration: none; color: inherit; }
+.mlinks a.btn.primary { color: var(--accent-text); }
+.mcard .url { font-size: 12px; color: var(--muted); margin-top: 8px; word-break: break-all; }
+.pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); min-width: 44px; text-align: right; }
+.curhead { display: flex; align-items: baseline; gap: 10px; }
+.curhead b { font-size: 14.5px; }
+.curhead .ver { font-size: 12px; }
+.res .pctline { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.res .pctline .bar { flex: 1; height: 6px; }
+.res .pctline .pct { font-size: 12px; min-width: 36px; }
+ol.steps li { margin: 4px 0; }
+
+/* run panel */
+.runtop { display: grid; gap: 8px; margin-bottom: 14px; }
+.runline { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.current { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); display: grid; gap: 8px; margin-bottom: 14px; }
+.totals { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.results { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.res { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 9px 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.res:first-child { border-top: 0; }
+.res .st { margin-top: 1px; }
+.res .st svg { width: 17px; height: 17px; }
+.res .st.ok { color: var(--ok); } .res .st.err { color: var(--err); } .res .st.warn { color: var(--warn); } .res .st.wait { color: var(--muted); } .res .st.info { color: var(--info); }
+.res .detail { color: var(--muted); font-size: 12.5px; word-break: break-word; }
+.res .detail.err { color: var(--err); }
+.res .right { color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; }
+pre.log { margin: 10px 0 0; max-height: 260px; overflow: auto; padding: 10px 12px; border-radius: 10px; background: #0d1117; color: #c9d1d9; font: 12px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+pre.summary { margin: 0; max-height: 50vh; overflow: auto; padding: 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); font: 12.5px/1.5 var(--mono); white-space: pre-wrap; }
+
+/* toasts and overlay */
+#toasts { position: fixed; right: 18px; top: 70px; z-index: 100; display: flex; flex-direction: column; gap: 8px; }
+.toast { max-width: 420px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 13px; animation: tin .18s ease-out; }
+.toast.err { border-left: 4px solid var(--err); } .toast.ok { border-left: 4px solid var(--ok); } .toast.warn { border-left: 4px solid var(--warn); }
+@keyframes tin { from { opacity: 0; transform: translateY(-6px); } }
+.overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--bg); text-align: center; padding: 20px; }
+.overlay h2 { margin: 0 0 6px; }
+.loading { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 60px; color: var(--muted); }
+kbd { font: 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--panel2); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" id="logo"></div>
+    <span>WindowsEssentials</span>
+    <span class="ver">__WE_VERSION__</span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="btnSettings" type="button" title="Settings"></button>
+  <button class="btn ghost" id="btnQuit" type="button" title="Stop the WindowsEssentials UI"></button>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="search">
+      <span class="ico" id="searchIco"></span>
+      <input id="q" type="search" placeholder="Search  ( / )" autocomplete="off" spellcheck="false" aria-label="Search">
+    </div>
+    <nav class="card nav" id="nav" aria-label="Categories"></nav>
+    <div class="card filters">
+      <h3>Show</h3>
+      <label class="check"><input type="checkbox" id="fFreeware"><span>Include freeware in "Select all"<small>Freeware such as Chrome and Edge is always listed; "Select all" picks FOSS only unless this is ticked</small></span></label>
+      <label class="check"><input type="checkbox" id="fCompatible" checked><span>Hide apps not available for this PC</span></label>
+      <label class="check"><input type="checkbox" id="fDownloaded"><span>Downloaded only</span></label>
+      <h3>Package</h3>
+      <div class="seg" id="fDist"></div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="manualView" class="hidden"></section>
+    <div id="appsView">
+    <div class="listhead">
+      <h2 id="listTitle">All applications</h2>
+      <span class="count" id="listCount"></span>
+      <div class="spacer"></div>
+      <button class="btn small" id="btnSelectView" type="button" title="Select every downloadable app in the current view">Select all</button>
+      <button class="btn small" id="btnClear" type="button" title="Unselect every app">Unselect all</button>
+    </div>
+    <div id="notices"></div>
+    <div class="apps" id="apps"><div class="loading"><span class="spin"></span>Loading catalogue...</div></div>
+    </div>
+  </main>
+</div>
+
+<div class="actionbar" id="actionbar">
+  <div class="info" id="selInfo"><b>No applications selected</b><span class="muted">Tick applications, or use "Select all".</span></div>
+  <div id="runPill" class="hidden"></div>
+  <button class="btn" id="btnInstallSel" type="button" disabled title="Install the selected apps that are already downloaded"></button>
+  <button class="btn" id="btnCheck" type="button" disabled>Check sources</button>
+  <button class="btn primary" id="btnDownload" type="button" disabled>Download</button>
+</div>
+
+<!-- Run dialog -->
+<dialog id="dlgRun">
+  <div class="dlg">
+    <header><h2 id="runTitle">Download</h2><span id="runBadge"></span></header>
+    <div class="body">
+      <div class="runtop">
+        <div class="runline"><span id="runStep">Starting...</span><span><span class="muted" id="runCount"></span> <span class="pct" id="runPct"></span></span></div>
+        <div class="bar" id="runBar"><i></i></div>
+      </div>
+      <div class="current hidden" id="runCurrent">
+        <div class="runline"><span class="curhead"><b id="curName"></b><span class="ver" id="curVer"></span></span><span class="pct" id="curPct"></span></div>
+        <div class="bar" id="curBar"><i></i></div>
+        <div class="runline"><span class="muted mono" id="curBytes"></span><span class="muted" id="curArch"></span></div>
+      </div>
+      <div class="totals" id="runTotals"></div>
+      <div class="results" id="runResults"></div>
+      <details id="runLogBox"><summary>Log</summary><pre class="log" id="runLog"></pre></details>
+    </div>
+    <footer>
+      <button class="btn danger" id="btnCancel" type="button">Cancel</button>
+      <span class="spacer"></span>
+      <button class="btn hidden" id="btnSummary" type="button">View summary</button>
+      <button class="btn hidden" id="btnOpenReport" type="button">Show report</button>
+      <button class="btn" id="btnOpenLogs" type="button">Open logs</button>
+      <button class="btn" id="btnOpenDest" type="button">Open folder</button>
+      <button class="btn primary" id="btnRunClose" type="button">Hide</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- Summary text -->
+<dialog id="dlgText">
+  <div class="dlg">
+    <header><h2 id="textTitle">Summary</h2></header>
+    <div class="body"><pre class="summary" id="textBody"></pre></div>
+    <footer><button class="btn primary" id="btnTextClose" type="button">Close</button></footer>
+  </div>
+</dialog>
+
+<!-- Settings -->
+<dialog id="dlgSettings">
+  <div class="dlg">
+    <header><h2>Settings</h2></header>
+    <div class="body">
+      <div class="section">
+        <h3>Download folder</h3>
+        <div class="field">
+          <div class="row"><input type="text" id="sDest" spellcheck="false" aria-label="Download folder"><button class="btn" id="btnDestApply" type="button">Apply</button><button class="btn ghost" id="btnDestDefault" type="button">Default</button></div>
+          <span class="muted" id="sDestNote"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="sForce"><span>Re-download files that are already present and valid<small>Same as -Force</small></span></label>
+        <label class="check"><input type="checkbox" id="sWeb"><span>Allow web installers (bootstrappers)<small>They download more at install time and are not offline. Same as -AllowWebInstaller</small></span></label>
+      </div>
+      <div class="section">
+        <h3>GitHub token</h3>
+        <p class="muted" id="tokStatus"></p>
+        <div class="notice warn hidden" id="tokEnv"></div>
+        <div class="field">
+          <label for="sToken">New token</label>
+          <div class="row"><input type="password" id="sToken" autocomplete="off" spellcheck="false" placeholder="github_pat_..."><button class="btn primary" id="btnTokSave" type="button">Check and save</button></div>
+          <span class="muted">Checked with GitHub, then saved encrypted for your Windows user. It is never shown or logged.</span>
+        </div>
+        <button class="btn small danger" id="btnTokRemove" type="button">Remove saved token</button>
+        <details class="section">
+          <summary>How to create a free token (no permissions needed)</summary>
+          <ol class="steps">
+            <li>Sign in at github.com (any free account).</li>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
+            <li>Name: WindowsEssentials. Expiration: e.g. 90 days. Repository access: Public repositories.</li>
+            <li>Leave all permissions unchanged, click Generate token and copy it (starts with github_pat_).</li>
+            <li>Paste it above and click Check and save. Do not share it in chats or screenshots.</li>
+          </ol>
+          <p class="muted">Without a token GitHub allows 60 lookups per hour; about 30 catalogue entries use GitHub, so a token (5000 per hour) is recommended for large runs.</p>
+        </details>
+      </div>
+      <div class="section">
+        <h3>Installation</h3>
+        <label class="check"><input type="checkbox" id="sInstall"><span>Show Install buttons for downloaded installers (this session only)<small>Off by default. Every installation asks for confirmation; the file is re-checked (SHA-256 and signature) before it runs.</small></span></label>
+      </div>
+      <div class="section">
+        <h3>This PC</h3>
+        <dl class="kv" id="sysInfo"></dl>
+      </div>
+    </div>
+    <footer><button class="btn primary" id="btnSettingsClose" type="button">Done</button></footer>
+  </div>
+</dialog>
+
+<!-- Install confirmation -->
+<dialog id="dlgInstall" class="narrow">
+  <div class="dlg">
+    <header><h2 id="insTitle">Install</h2></header>
+    <div class="body">
+      <dl class="kv" id="insInfo"></dl>
+      <div class="section">
+        <label class="check"><input type="radio" name="insMode" id="insSilent" value="silent"><span>Silent install<small id="insSilentNote">Uses the vendor-documented silent switches.</small></span></label>
+        <label class="check"><input type="radio" name="insMode" id="insInteractive" value="interactive"><span>Interactive install<small>The installer opens its own window.</small></span></label>
+      </div>
+      <div class="notice warn hidden" id="insUnverified"></div>
+      <label class="check hidden" id="insUnverifiedBox"><input type="checkbox" id="insAllowUnverified"><span>I understand; run this unverified installer anyway</span></label>
+      <p class="muted hidden" id="insAdmin">Windows will ask for administrator permission (UAC).</p>
+    </div>
+    <footer>
+      <button class="btn" id="btnInsCancel" type="button">Cancel</button>
+      <button class="btn primary" id="btnInsGo" type="button">Install</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- Install several -->
+<dialog id="dlgBulk">
+  <div class="dlg">
+    <header><h2 id="bulkTitle">Install</h2></header>
+    <div class="body">
+      <div class="section">
+        <label class="check"><input type="radio" name="bulkMode" id="bulkSilent" value="silent" checked><span>Silent install<small>Uses each vendor's documented silent switches; no installer windows.</small></span></label>
+        <label class="check" id="bulkSkipBox"><input type="checkbox" id="bulkSkip" checked><span>Skip apps without documented silent switches<small>Untick to open their installer windows one after another.</small></span></label>
+        <label class="check"><input type="radio" name="bulkMode" id="bulkInteractive" value="interactive"><span>Show each installer's window<small>You click through every installer yourself.</small></span></label>
+      </div>
+      <h3 class="subhead" id="bulkReadyTitle"></h3>
+      <div class="results" id="bulkReady"></div>
+      <div id="bulkOutWrap" class="hidden">
+        <h3 class="subhead" id="bulkOutTitle"></h3>
+        <div class="results" id="bulkOut"></div>
+      </div>
+      <p class="muted" id="bulkNotes"></p>
+      <label class="check"><input type="checkbox" id="bulkConfirm"><span id="bulkConfirmText">Install these applications on this PC</span></label>
+    </div>
+    <footer>
+      <button class="btn" id="btnBulkCancel" type="button">Cancel</button>
+      <button class="btn primary" id="btnBulkGo" type="button" disabled>Install</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- App details -->
+<dialog id="dlgApp" class="narrow">
+  <div class="dlg">
+    <header><h2 id="appTitle"></h2></header>
+    <div class="body"><dl class="kv" id="appInfo"></dl></div>
+    <footer><button class="btn primary" id="btnAppClose" type="button">Close</button></footer>
+  </div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script nonce="__WE_NONCE__">
+'use strict';
+(function () {
+  // ------------------------------------------------------------------ basics
+  const KEY = document.querySelector('meta[name="we-key"]').content;
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('we.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('we.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  };
+  const ICONS = {
+    logo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>',
+    err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/></svg>',
+    wait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+    dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'
+  };
+  function icon(name) { const s = document.createElement('span'); s.className = 'ico'; s.innerHTML = ICONS[name] || ''; return s; }
+  function el(tag, attrs) {
+    const e = document.createElement(tag);
+    if (attrs) {
+      for (const k of Object.keys(attrs)) {
+        const v = attrs[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      const c = arguments[i];
+      const list = Array.isArray(c) ? c : [c];
+      for (const x of list) { if (x === null || x === undefined || x === false) continue; e.append(x instanceof Node ? x : document.createTextNode(String(x))); }
+    }
+    return e;
+  }
+  function safeUrl(u) { return (typeof u === 'string' && /^https:\/\/[^\s"<>]+$/i.test(u)) ? u : null; }
+  function extLink(u, text) { const s = safeUrl(u); return s ? el('a', { href: s, target: '_blank', rel: 'noopener noreferrer' }, text || s) : document.createTextNode(text || ''); }
+  function fmtSize(b) { b = Number(b) || 0; if (b <= 0) return ''; const u = ['B', 'KB', 'MB', 'GB']; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return (i >= 2 ? b.toFixed(1) : Math.round(b)) + ' ' + u[i]; }
+  function fmtTime(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); }
+  function hue(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  function initials(n) { const w = n.replace(/[^A-Za-z0-9+ ]/g, ' ').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : (w[0] || '').slice(1, 2))).toUpperCase(); }
+
+  function toast(msg, kind, ms) {
+    const t = el('div', { class: 'toast ' + (kind || '') , role: 'status' }, msg);
+    $('toasts').append(t);
+    setTimeout(() => t.remove(), ms || (kind === 'err' ? 9000 : 4500));
+  }
+
+  let lost = false;
+  function connectionLost() {
+    if (lost) return; lost = true;
+    document.body.append(el('div', { class: 'overlay' }, el('div', null,
+      el('h2', { text: 'Not connected' }),
+      el('p', { class: 'muted', text: 'The WindowsEssentials window was closed or stopped. Start it again with: WindowsEssentials.bat -UI' }))));
+  }
+
+  async function api(path, body) {
+    const opts = { method: 'GET', headers: { 'X-WE-Key': KEY }, cache: 'no-store' };
+    if (body !== undefined) { opts.method = 'POST'; opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    let r;
+    try { r = await fetch(path, opts); } catch (e) { connectionLost(); throw new Error('Lost connection to the WindowsEssentials window.'); }
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!r.ok || !j || j.ok === false) throw new Error((j && j.error) || ('Request failed (HTTP ' + r.status + ').'));
+    return j;
+  }
+
+  // ------------------------------------------------------------------ state
+  const S = {
+    data: null,
+    selected: new Set(store.get('selected', [])),
+    category: '',
+    query: '',
+    freeware: store.get('freeware', false),
+    compatibleOnly: store.get('compatibleOnly', true),
+    downloadedOnly: false,
+    dist: new Set(store.get('dist', ['Offline', 'Portable', 'WebInstaller', 'Manual'])),
+    destination: store.get('destination', ''),
+    force: false,
+    allowWeb: store.get('allowWeb', false),
+    installEnabled: false,
+    view: 'apps'
+  };
+  const DIST_LABEL = { Offline: 'Offline installer', Portable: 'Portable', WebInstaller: 'Web installer', Manual: 'Manual download' };
+  const LIC_CLASS = (t) => t === 'FOSS' ? 'foss' : 'free';
+
+  function appById(id) { return S.data ? S.data.apps.find(a => a.id === id) : null; }
+  function isFossOrIncluded(a) { return a.licenseType === 'FOSS' || S.freeware; }
+  function isManualPage(a) { return a.distribution === 'Manual' || a.distribution === 'WebInstaller'; }
+  function selectable(a) {
+    if (!a.compatible) return { ok: false, why: 'No build for this PC (' + (S.data.system.arch || '') + ')' };
+    if (a.distribution === 'Manual') return { ok: false, why: 'Manual download only' };
+    if (a.distribution === 'WebInstaller' && !S.allowWeb) return { ok: false, why: 'Web installer only (enable in Settings)' };
+    return { ok: true, why: '' };
+  }
+  function matches(a, q) {
+    if (!q) return true;
+    const hay = [a.id, a.name, a.description, a.publisher, a.category, a.license, a.licenseType].concat(a.tags || []).join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.indexOf(w) >= 0);
+  }
+  function visibleApps(ignoreCategory) {
+    if (!S.data) return [];
+    return S.data.apps.filter(a =>
+      (ignoreCategory || !S.category || a.category === S.category) &&
+      (!S.compatibleOnly || a.compatible) &&
+      (!S.downloadedOnly || a.downloaded) &&
+      S.dist.has(a.distribution) &&
+      matches(a, S.query));
+  }
+  function saveSel() { store.set('selected', Array.from(S.selected)); }
+  function pruneSelection() {
+    // Selections that are no longer allowed (licence filter off, incompatible...) are dropped.
+    for (const id of Array.from(S.selected)) { const a = appById(id); if (!a || !selectable(a).ok) S.selected.delete(id); }
+    saveSel();
+  }
+
+  // ------------------------------------------------------------------ rendering
+  function renderChips() {
+    const c = $('chips'); c.textContent = '';
+    const s = S.data.system;
+    c.append(el('span', { class: 'chip', title: s.caption }, (s.family || 'Windows') + (s.displayVersion ? ' ' + s.displayVersion : '') + ' \u00b7 ' + s.arch));
+    if (s.isAdmin) c.append(el('span', { class: 'chip warn', title: 'This UI runs with administrator rights' }, 'Administrator'));
+    const t = S.data.token;
+    if (t.present) c.append(el('span', { class: 'chip ok', title: 'Source: ' + t.source }, icon('check'), 'GitHub token'));
+    else c.append(el('span', { class: 'chip warn' }, 'No GitHub token \u00b7 ', el('button', { type: 'button', onclick: () => openSettings(true) }, 'add')));
+  }
+
+  function renderNav() {
+    const nav = $('nav'); nav.textContent = '';
+    const pool = visibleApps(true);
+    const btn = (key, label, n) => el('button', { type: 'button', class: S.view === 'apps' && S.category === key ? 'active' : '', onclick: () => { S.category = key; if (location.hash) history.pushState(null, '', location.pathname + location.search); setView('apps'); } },
+      el('span', null, label), el('span', { class: 'n' }, String(n)));
+    const manualN = S.data.apps.filter(a => isManualPage(a) && (!S.compatibleOnly || a.compatible)).length;
+    nav.append(el('button', { type: 'button', class: S.view === 'manual' ? 'active' : '', onclick: () => { location.hash = '#manual'; } },
+      el('span', null, 'Manual downloads'), el('span', { class: 'n' }, String(manualN))), el('div', { class: 'navsep' }));
+    nav.append(el('h3', { text: 'Categories' }), btn('', 'All applications', pool.length));
+    for (const cat of S.data.categories) nav.append(btn(cat, cat, pool.filter(a => a.category === cat).length));
+  }
+
+  function renderDistFilter() {
+    const box = $('fDist'); box.textContent = '';
+    for (const d of ['Offline', 'Portable', 'WebInstaller', 'Manual']) {
+      box.append(el('button', { type: 'button', class: S.dist.has(d) ? 'on' : '', onclick: () => {
+        if (S.dist.has(d)) S.dist.delete(d); else S.dist.add(d);
+        store.set('dist', Array.from(S.dist)); renderAll();
+      } }, DIST_LABEL[d]));
+    }
+  }
+
+  function statusBadges(a) {
+    const out = [];
+    out.push(el('span', { class: 'badge ' + LIC_CLASS(a.licenseType), title: a.license }, a.licenseType === 'FOSS' ? 'FOSS \u00b7 ' + a.license : a.licenseType));
+    out.push(el('span', { class: 'badge' }, DIST_LABEL[a.distribution] || a.distribution));
+    if (a.compatible && a.arch && a.arch !== 'Any') out.push(el('span', { class: 'badge', title: 'Build used on this PC' }, a.arch));
+    if (!a.compatible) out.push(el('span', { class: 'badge err' }, 'Not for ' + S.data.system.arch));
+    if (a.downloaded) {
+      const d = a.downloaded;
+      const verified = /valid/i.test(d.signature) || /match|verified/i.test(d.checksum);
+      out.push(el('span', { class: 'badge ' + (verified ? 'ok' : 'warn'), title: 'Checksum: ' + (d.checksum || 'n/a') + '\nSignature: ' + (d.signature || 'n/a') + (d.signer ? ' (' + d.signer + ')' : '') },
+        icon('check'), 'Downloaded' + (d.version ? ' ' + d.version : '')));
+    }
+    if (a.dependencies && a.dependencies.length) out.push(el('span', { class: 'badge info', title: 'Needs: ' + a.dependencies.join(', ') }, 'Needs ' + a.dependencies.join(', ')));
+    return out;
+  }
+
+  function appRow(a) {
+    const sel = selectable(a);
+    const checked = S.selected.has(a.id);
+    const cb = el('input', { type: 'checkbox', 'aria-label': 'Select ' + a.name, title: sel.ok ? '' : sel.why, disabled: !sel.ok });
+    cb.checked = checked && sel.ok;
+    cb.addEventListener('change', () => { if (cb.checked) S.selected.add(a.id); else S.selected.delete(a.id); saveSel(); row.classList.toggle('sel', cb.checked); renderActionBar(); });
+    const av = el('div', { class: 'avatar', 'aria-hidden': 'true' }, initials(a.name));
+    av.style.setProperty('--h', String(hue(a.id)));
+    const actions = el('div', { class: 'actions' });
+    if (isManualPage(a)) actions.append(el('a', { class: 'btn small', href: '#manual-' + encodeURIComponent(a.id) }, icon('ext'), 'Download links'));
+    if (a.downloaded) actions.append(el('button', { class: 'btn small ghost', type: 'button', title: 'Show the file in Explorer', onclick: () => openTarget('app', a.id) }, icon('folder')));
+    if (S.installEnabled && a.downloaded && a.downloaded.installable) actions.append(el('button', { class: 'btn small', type: 'button', onclick: () => openInstall(a) }, icon('install'), 'Install'));
+    actions.append(el('button', { class: 'btn small ghost', type: 'button', title: 'Details', onclick: () => openApp(a) }, icon('dots')));
+    const row = el('div', { class: 'app' + (checked && sel.ok ? ' sel' : '') + (sel.ok ? '' : ' dim') },
+      cb, av,
+      el('div', null,
+        el('div', { class: 'title' }, el('b', null, a.name), el('span', { class: 'muted' }, a.publisher)),
+        el('div', { class: 'desc' }, a.description + (sel.ok ? '' : '  \u2014 ' + sel.why)),
+        el('div', { class: 'badges' }, statusBadges(a))),
+      actions);
+    return row;
+  }
+
+  function renderList() {
+    const list = $('apps'); list.textContent = '';
+    const apps = visibleApps(false);
+    $('listTitle').textContent = S.category || 'All applications';
+    $('listCount').textContent = apps.length + (apps.length === 1 ? ' app' : ' apps');
+    if (!apps.length) {
+      list.append(el('div', { class: 'empty card' }, el('p', null, 'No applications match.'), el('p', { class: 'muted' }, 'Clear the search or change the filters on the left.')));
+      return;
+    }
+    if (S.category) { for (const a of apps) list.append(appRow(a)); return; }
+    for (const cat of S.data.categories) {
+      const inCat = apps.filter(a => a.category === cat);
+      if (!inCat.length) continue;
+      list.append(el('div', { class: 'group-title' }, cat));
+      for (const a of inCat) list.append(appRow(a));
+    }
+  }
+
+  function renderNotices() {
+    const box = $('notices'); box.textContent = '';
+    const manual = S.data.apps.filter(a => isManualPage(a) && a.compatible).length;
+    if (manual && !S.category && !S.query) box.append(el('div', { class: 'notice info' }, icon('info'),
+      el('span', null, manual + ' applications have no direct offline download. ',
+        el('a', { href: '#manual' }, 'Open the Manual downloads page'), ' for links to their official download pages.')));
+    if (S.selected.size) {
+      const inView = visibleApps(false).filter(a => S.selected.has(a.id)).length;
+      if (inView < S.selected.size) box.append(el('div', { class: 'notice info' }, icon('info'),
+        el('span', null, (S.selected.size - inView) + ' selected app(s) are outside this view. "Unselect all" clears them too.')));
+    }
+    if (S.data.destination.error) box.append(el('div', { class: 'notice err' }, icon('warn'), el('span', null, 'Download folder not usable: ' + S.data.destination.error + ' Using the default folder.')));
+    if (!S.data.token.present) box.append(el('div', { class: 'notice warn' }, icon('warn'),
+      el('span', null, 'No GitHub token: GitHub allows 60 lookups per hour without one, and about 30 apps use GitHub. ',
+        el('a', { href: '#', onclick: (e) => { e.preventDefault(); openSettings(true); } }, 'Add a free token'), ' before large downloads.')));
+  }
+
+  function renderActionBar() {
+    const n = S.selected.size;
+    const info = $('selInfo'); info.textContent = '';
+    if (!n) info.append(el('b', null, 'No applications selected'), el('span', { class: 'muted' }, 'Tick applications, or use "Select all". Files go to ' + S.data.destination.path));
+    else {
+      const have = Array.from(S.selected).filter(id => { const a = appById(id); return a && a.downloaded; }).length;
+      info.append(el('b', null, n + (n === 1 ? ' application selected' : ' applications selected')),
+        el('span', { class: 'muted', title: S.data.destination.path }, (have ? have + ' already downloaded (kept unless re-download is on) \u00b7 ' : '') + 'To ' + S.data.destination.path));
+    }
+    const busy = !!(run && run.running);
+    $('btnDownload').disabled = !n || busy;
+    $('btnCheck').disabled = !n || busy;
+    const inst = installPlan().ready.length;
+    const ib = $('btnInstallSel'); ib.textContent = ''; ib.append(icon('install'), inst ? 'Install (' + inst + ')' : 'Install');
+    ib.disabled = !inst || busy;
+    ib.title = inst ? 'Install the ' + inst + ' selected app(s) that are already downloaded' : 'Download the selected apps first; only downloaded installers can be installed';
+  }
+
+  function renderManual(focusId) {
+    const v = $('manualView'); v.textContent = '';
+    v.append(el('div', { class: 'listhead' }, el('h2', null, 'Manual downloads'), el('span', { class: 'count' }, 'official download pages')));
+    v.append(el('p', { class: 'manual-intro' }, 'These applications have no stable direct offline download, so WindowsEssentials does not download them. ' +
+      'Each link opens the vendor\u2019s official download page in a new tab. Pick the build for this PC (' + S.data.system.arch + ') and save it to your download folder if you want to keep it with the rest.'));
+    const groups = [
+      ['Manual download only', S.data.apps.filter(a => a.distribution === 'Manual')],
+      ['Web installer only (downloads more during setup, not offline)', S.data.apps.filter(a => a.distribution === 'WebInstaller')]
+    ];
+    let target = null;
+    for (const g of groups) {
+      const list = g[1].filter(a => !S.compatibleOnly || a.compatible);
+      if (!list.length) continue;
+      v.append(el('div', { class: 'group-title' }, g[0]));
+      for (const a of list) {
+        const av = el('div', { class: 'avatar', 'aria-hidden': 'true' }, initials(a.name));
+        av.style.setProperty('--h', String(hue(a.id)));
+        const links = (a.manualLinks && a.manualLinks.length) ? a.manualLinks : [{ label: 'Official download page', url: a.downloadSource }];
+        const lk = el('div', { class: 'mlinks' });
+        links.forEach((l, i) => { const u = safeUrl(l.url); if (u) lk.append(el('a', { class: 'btn small' + (i === 0 ? ' primary' : ''), href: u, target: '_blank', rel: 'noopener noreferrer' }, icon('ext'), l.label)); });
+        const h = safeUrl(a.homepage); if (h) lk.append(el('a', { class: 'btn small ghost', href: h, target: '_blank', rel: 'noopener noreferrer' }, 'Homepage'));
+        const card = el('div', { class: 'mcard', id: 'm-' + a.id }, av, el('div', null,
+          el('div', { class: 'title' }, el('h3', null, a.name), el('span', { class: 'muted' }, ' ' + a.publisher)),
+          el('div', { class: 'badges' }, statusBadges(a)),
+          el('p', { class: 'why' }, a.notes || a.description),
+          lk,
+          el('div', { class: 'url' }, links.map(l => l.url).filter(safeUrl).join('   '))));
+        v.append(card);
+        if (focusId && a.id === focusId) target = card;
+      }
+    }
+    if (target) setTimeout(() => { target.scrollIntoView({ block: 'center' }); target.classList.add('sel'); }, 30);
+    else window.scrollTo(0, 0);
+  }
+  function setView(view, focusId) {
+    S.view = view;
+    $('manualView').classList.toggle('hidden', view !== 'manual');
+    $('appsView').classList.toggle('hidden', view === 'manual');
+    renderNav();
+    if (view === 'manual') renderManual(focusId); else renderList();
+  }
+  function applyHash() {
+    if (!S.data) return;
+    const h = decodeURIComponent(location.hash || '');
+    if (h === '#manual') setView('manual');
+    else if (h.indexOf('#manual-') === 0) setView('manual', h.slice(8));
+    else setView('apps');
+  }
+  window.addEventListener('hashchange', applyHash);
+  function renderAll() { renderChips(); renderDistFilter(); renderNotices(); renderActionBar(); setView(S.view); }
+
+  // ------------------------------------------------------------------ loading
+  async function loadState() {
+    const j = await api('/api/state?destination=' + encodeURIComponent(S.destination || ''));
+    S.data = j;
+    pruneSelection();
+    renderAll();
+    return j;
+  }
+
+  // ------------------------------------------------------------------ dialogs: app details
+  function openApp(a) {
+    $('appTitle').textContent = a.name;
+    const dl = $('appInfo'); dl.textContent = '';
+    const row = (k, v) => { dl.append(el('dt', null, k), el('dd', null, v)); };
+    row('Description', a.description);
+    row('Publisher', a.publisher);
+    row('Licence', a.license + ' (' + a.licenseType + ')');
+    row('Category', a.category);
+    row('Package', (DIST_LABEL[a.distribution] || a.distribution) + ' \u00b7 ' + a.packageType);
+    row('Architectures', (a.architectures || []).join(', ') + (a.compatible ? '  (this PC uses ' + a.arch + ')' : '  (none for this PC)'));
+    row('Homepage', extLink(a.homepage));
+    row('Official source', extLink(a.downloadSource));
+    if (a.dependencies && a.dependencies.length) row('Needs', a.dependencies.join(', '));
+    if (a.notes) row('Notes', a.notes);
+    if (a.downloaded) {
+      const d = a.downloaded;
+      row('Downloaded', (d.version || '') + ' \u00b7 ' + fmtSize(d.sizeBytes) + ' \u00b7 ' + fmtTime(d.downloadedAt));
+      row('File', el('span', { class: 'mono' }, d.file));
+      row('Checksum', d.checksum || 'n/a');
+      row('Signature', (d.signature || 'n/a') + (d.signer ? ' \u00b7 ' + d.signer : ''));
+    }
+    $('dlgApp').showModal();
+  }
+  $('btnAppClose').addEventListener('click', () => $('dlgApp').close());
+
+  // ------------------------------------------------------------------ settings
+  function renderSettings() {
+    $('sDest').value = S.destination || S.data.destination.path;
+    $('sDestNote').textContent = S.data.destination.error ? ('Not usable: ' + S.data.destination.error) : ('Default: ' + S.data.destination.defaultPath);
+    $('sForce').checked = S.force;
+    $('sWeb').checked = S.allowWeb;
+    $('sInstall').checked = S.installEnabled;
+    const t = S.data.token;
+    $('tokStatus').textContent = t.present ? ('A token is in use (from ' + t.source + ').') : 'No token is saved. GitHub lookups are limited to 60 per hour.';
+    $('tokEnv').classList.toggle('hidden', !t.envSet);
+    $('tokEnv').textContent = 'A GITHUB_TOKEN environment variable is set in the window that started this UI. It is used before the saved token. If it is old, close that window and start the UI from a new one.';
+    $('btnTokRemove').disabled = !t.present || /environment/i.test(t.source);
+    const dl = $('sysInfo'); dl.textContent = '';
+    const s = S.data.system;
+    const row = (k, v) => dl.append(el('dt', null, k), el('dd', null, v));
+    row('Windows', s.caption + (s.displayVersion ? ' ' + s.displayVersion : '') + ' (build ' + s.build + ')');
+    row('Architecture', s.arch);
+    row('PowerShell', s.powershell);
+    row('Administrator', s.isAdmin ? 'Yes' : 'No');
+    row('WindowsEssentials', S.data.version);
+  }
+  function openSettings(focusToken) {
+    renderSettings();
+    $('dlgSettings').showModal();
+    if (focusToken) setTimeout(() => $('sToken').focus(), 50);
+  }
+  $('btnSettings').append(icon('gear'), 'Settings');
+  $('btnSettings').addEventListener('click', () => openSettings(false));
+  $('btnSettingsClose').addEventListener('click', () => $('dlgSettings').close());
+  $('btnDestApply').addEventListener('click', async () => {
+    S.destination = $('sDest').value.trim();
+    try {
+      await loadState();
+      if (S.data.destination.error) { toast(S.data.destination.error, 'err'); S.destination = ''; }
+      else toast('Download folder: ' + S.data.destination.path, 'ok');
+      store.set('destination', S.destination);
+      renderSettings();
+    } catch (e) { toast(e.message, 'err'); }
+  });
+  $('btnDestDefault').addEventListener('click', async () => {
+    S.destination = ''; store.set('destination', '');
+    try { await loadState(); renderSettings(); } catch (e) { toast(e.message, 'err'); }
+  });
+  $('sForce').addEventListener('change', (e) => { S.force = e.target.checked; });
+  $('sWeb').addEventListener('change', (e) => { S.allowWeb = e.target.checked; store.set('allowWeb', S.allowWeb); pruneSelection(); renderAll(); });
+  $('sInstall').addEventListener('change', (e) => { S.installEnabled = e.target.checked; renderList(); });
+  $('btnTokSave').addEventListener('click', async () => {
+    const v = $('sToken').value.trim();
+    if (!v) { toast('Paste a token first.', 'warn'); return; }
+    $('btnTokSave').disabled = true;
+    try {
+      const r = await api('/api/token', { token: v });
+      $('sToken').value = '';
+      toast('GitHub accepted the token (' + r.remaining + ' of ' + r.limit + ' lookups left this hour). Saved encrypted.', 'ok', 7000);
+      if (r.envOverride) toast('Note: a GITHUB_TOKEN environment variable still takes priority in this window.', 'warn', 9000);
+      await loadState(); renderSettings();
+    } catch (e) { toast(e.message, 'err'); }
+    finally { $('btnTokSave').disabled = false; }
+  });
+  $('sToken').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('btnTokSave').click(); } });
+  $('btnTokRemove').addEventListener('click', async () => {
+    if (!confirm('Remove the saved GitHub token from this PC?')) return;
+    try { await api('/api/token/remove', {}); toast('Saved token removed. To revoke it completely, delete it on GitHub too.', 'ok', 7000); await loadState(); renderSettings(); }
+    catch (e) { toast(e.message, 'err'); }
+  });
+
+  // ------------------------------------------------------------------ open folders / files
+  async function openTarget(target, id, path) {
+    try { await api('/api/open', { target: target, id: id || '', path: path || '', destination: S.destination || '' }); }
+    catch (e) { toast(e.message, 'err'); }
+  }
+  async function showText(title, path) {
+    try {
+      const r = await api('/api/text?destination=' + encodeURIComponent(S.destination || '') + '&path=' + encodeURIComponent(path));
+      $('textTitle').textContent = title; $('textBody').textContent = r.text; $('dlgText').showModal();
+    } catch (e) { toast(e.message, 'err'); }
+  }
+  $('btnTextClose').addEventListener('click', () => $('dlgText').close());
+
+  // ------------------------------------------------------------------ install
+  let installing = null;
+  function openInstall(a) {
+    const d = a.downloaded; if (!d) return;
+    installing = a;
+    $('insTitle').textContent = 'Install ' + a.name;
+    const dl = $('insInfo'); dl.textContent = '';
+    const row = (k, v) => dl.append(el('dt', null, k), el('dd', null, v));
+    row('Version', d.version || 'unknown');
+    row('File', el('span', { class: 'mono' }, d.file));
+    row('Checksum', d.checksum || 'n/a');
+    row('Signature', (d.signature || 'n/a') + (d.signer ? ' \u00b7 ' + d.signer : ''));
+    if (d.installDocs) row('Switches', extLink(d.installDocs, 'vendor documentation'));
+    $('insSilent').disabled = !d.silent;
+    $('insSilentNote').textContent = d.silent ? 'Uses the vendor-documented silent switches.' : 'Not available: no vendor-documented silent switches.';
+    $('insSilent').checked = d.silent; $('insInteractive').checked = !d.silent;
+    const unverified = !/^valid$/i.test(d.signature || '');
+    $('insUnverified').classList.toggle('hidden', !unverified);
+    $('insUnverifiedBox').classList.toggle('hidden', !unverified);
+    $('insUnverified').textContent = 'This installer is not Authenticode-verified (' + (d.signature || 'unknown') + '). Checksum: ' + (d.checksum || 'n/a') + '. Only run it if you trust this file.';
+    $('insAllowUnverified').checked = false;
+    $('insAdmin').classList.toggle('hidden', !(d.requiresAdmin && !S.data.system.isAdmin));
+    $('dlgInstall').showModal();
+  }
+  $('btnInsCancel').addEventListener('click', () => $('dlgInstall').close());
+  $('btnInsGo').addEventListener('click', async () => {
+    const a = installing; if (!a) return;
+    const unverified = !/^valid$/i.test(a.downloaded.signature || '');
+    if (unverified && !$('insAllowUnverified').checked) { toast('Tick the confirmation to run an unverified installer, or cancel.', 'warn'); return; }
+    $('dlgInstall').close();
+    try {
+      await api('/api/install', { ids: [a.id], confirm: a.id, silent: $('insSilent').checked, allowUnverified: unverified && $('insAllowUnverified').checked, destination: S.destination || '' });
+      startPolling('install', [a.id]);
+    } catch (e) { toast(e.message, 'err'); }
+  });
+
+  // ------------------------------------------------------------------ install several
+  const isVerified = (d) => /^valid$/i.test(d.signature || '');
+  function installPlan() {
+    const ready = [], out = [];
+    if (!S.data) return { ready: ready, out: out };
+    for (const id of S.selected) {
+      const a = appById(id); if (!a) continue;
+      const d = a.downloaded;
+      if (!d) out.push({ a: a, why: 'Not downloaded yet' });
+      else if (!d.installable) out.push({ a: a, why: a.hasInstaller ? 'No installer file (portable package)' : 'Portable app: nothing to install; extract or use it directly' });
+      else if (!isVerified(d)) out.push({ a: a, why: 'Not Authenticode-verified: install it on its own (turn on Install buttons in Settings)' });
+      else ready.push(a);
+    }
+    const order = S.data.categories;
+    const rank = (a) => { const r = ['Languages and Runtimes', 'Java Development', 'DevOps'].indexOf(a.category); return r >= 0 ? r : 3 + order.indexOf(a.category); };
+    ready.sort((x, y) => rank(x) - rank(y) || x.name.localeCompare(y.name));
+    return { ready: ready, out: out };
+  }
+  function renderBulk() {
+    const plan = installPlan();
+    const silent = $('bulkSilent').checked;
+    const skip = silent && $('bulkSkip').checked;
+    $('bulkSkipBox').classList.toggle('hidden', !silent);
+    const willRun = plan.ready.filter(a => !(skip && !a.downloaded.silent));
+    $('bulkTitle').textContent = 'Install ' + plan.ready.length + (plan.ready.length === 1 ? ' application' : ' applications');
+    $('bulkReadyTitle').textContent = 'In this order (runtimes first)';
+    const box = $('bulkReady'); box.textContent = '';
+    for (const a of plan.ready) {
+      const d = a.downloaded;
+      let mode, cls;
+      if (!silent) { mode = 'Installer window'; cls = 'info'; }
+      else if (d.silent) { mode = 'Silent'; cls = 'ok'; }
+      else if (skip) { mode = 'Skipped: no silent switches'; cls = 'warn'; }
+      else { mode = 'Installer window (no silent switches)'; cls = 'info'; }
+      box.append(el('div', { class: 'res' },
+        el('span', { class: 'st ' + (cls === 'warn' ? 'warn' : 'ok') }, icon(cls === 'warn' ? 'warn' : 'install')),
+        el('div', null, el('div', null, el('b', null, a.name), el('span', { class: 'muted' }, '  ' + (d.version || ''))),
+          el('div', { class: 'detail' }, d.checksum + ' \u00b7 signed' + (d.signer ? ' by ' + d.signer : ''))),
+        el('div', { class: 'right' }, el('span', { class: 'badge ' + cls }, mode))));
+    }
+    const ow = $('bulkOutWrap'); const ob = $('bulkOut'); ob.textContent = '';
+    ow.classList.toggle('hidden', !plan.out.length);
+    $('bulkOutTitle').textContent = 'Not included (' + plan.out.length + ')';
+    const groups = new Map();
+    for (const o of plan.out) { const k = o.why.split(' (')[0].split(';')[0]; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o); }
+    for (const [why, list] of groups) {
+      const names = list.map(o => o.a.name);
+      const shown = names.slice(0, 12).join(', ') + (names.length > 12 ? ' and ' + (names.length - 12) + ' more' : '');
+      ob.append(el('div', { class: 'res' }, el('span', { class: 'st wait' }, icon('info')),
+        el('div', null, el('b', null, why + ' (' + list.length + ')'), el('div', { class: 'detail' }, shown)), el('div', { class: 'right' })));
+    }
+    const admin = willRun.filter(a => a.downloaded.requiresAdmin).length;
+    const notes = [];
+    if (admin && !S.data.system.isAdmin) notes.push('Windows asks for administrator permission (UAC) for ' + admin + ' of them, once per app. To answer only once, start WindowsEssentials-UI.bat from an administrator window.');
+    notes.push('Nothing is downloaded. Each file is re-checked (SHA-256 and signature) right before it runs. Results go to Logs\\InstallLog.csv.');
+    $('bulkNotes').textContent = notes.join(' ');
+    $('bulkConfirmText').textContent = 'Install ' + (willRun.length === 1 ? 'this application' : 'these ' + willRun.length + ' applications') + ' on this PC';
+    $('btnBulkGo').disabled = !willRun.length || !$('bulkConfirm').checked;
+    $('btnBulkGo').textContent = willRun.length ? 'Install ' + willRun.length : 'Nothing to install';
+  }
+  function openBulk() {
+    $('bulkConfirm').checked = false;
+    renderBulk();
+    $('dlgBulk').showModal();
+  }
+  ['bulkSilent', 'bulkInteractive', 'bulkSkip', 'bulkConfirm'].forEach(id => $(id).addEventListener('change', renderBulk));
+  $('btnInstallSel').addEventListener('click', openBulk);
+  $('btnBulkCancel').addEventListener('click', () => $('dlgBulk').close());
+  $('btnBulkGo').addEventListener('click', async () => {
+    if (!$('bulkConfirm').checked) return;
+    const plan = installPlan();
+    const silent = $('bulkSilent').checked;
+    const ids = plan.ready.map(a => a.id);
+    if (!ids.length) return;
+    $('dlgBulk').close();
+    try {
+      await api('/api/install', { ids: ids, confirm: ids.join(','), silent: silent, skipNonSilent: silent && $('bulkSkip').checked, destination: S.destination || '' });
+      startPolling('install', ids);
+    } catch (e) { toast(e.message, 'err'); }
+  });
+
+  // ------------------------------------------------------------------ runs
+  let run = null;
+  let pollTimer = null;
+  const STATUS = {
+    Downloaded: ['ok', 'Downloaded and verified'], Skipped: ['ok', 'Already downloaded (still valid)'], Resolved: ['ok', 'Source OK'],
+    Installed: ['ok', 'Installed'],
+    Failed: ['err', 'Failed'], ResolveFailed: ['err', 'Could not find the download'], HostNotAllowed: ['err', 'Redirected to an unapproved host'],
+    HttpError: ['err', 'HTTP error'], HtmlResponse: ['err', 'Got a web page instead of a file'], Error: ['err', 'Error'], Blocked: ['err', 'Blocked'],
+    NotAvailable: ['err', 'Not available'],
+    ManualOnly: ['info', 'Manual download only'], WebInstallerOnly: ['warn', 'Web installer only (not downloaded)'],
+    Incompatible: ['warn', 'Not available for this PC'], ExcludedByLicence: ['warn', 'Excluded by licence policy'],
+    NotAttempted: ['warn', 'Not attempted (run stopped)'], Cancelled: ['warn', 'Cancelled'],
+    Queued: ['wait', 'Waiting'], Working: ['wait', 'Working...']
+  };
+  function stInfo(s) { return STATUS[s] || ['wait', s || '']; }
+
+  function newRun(kind, ids) {
+    const r = { kind: kind, running: true, items: new Map(), order: [], eligible: null, done: 0, total: ids.length, current: null, prog: null,
+                eo: 0, lo: 0, log: '', summaryFile: '', reportFile: '', exitCode: null, cancelled: false, startedAt: Date.now() };
+    for (const id of ids) { const a = appById(id); r.items.set(id, { id: id, name: a ? a.name : id, status: 'Queued', detail: '', version: '' }); r.order.push(id); }
+    return r;
+  }
+
+  function startPolling(kind, ids) {
+    run = newRun(kind, ids);
+    renderRun(); $('runLog').textContent = '';
+    if (!$('dlgRun').open) $('dlgRun').showModal();
+    renderActionBar();
+    poll();
+  }
+
+  async function poll() {
+    clearTimeout(pollTimer);
+    if (!run) return;
+    let j;
+    try { j = await api('/api/status?events=' + run.eo + '&log=' + run.lo); }
+    catch (e) { if (!lost) pollTimer = setTimeout(poll, 2000); return; }
+    const r = j.run;
+    if (!r) { run.running = false; renderRun(); return; }
+    for (const ev of r.events) handleEvent(ev);
+    run.eo = r.nextEvent;
+    if (r.log) {
+      run.lo = r.nextLog;
+      const pre = $('runLog');
+      const atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30;
+      run.log = (run.log + r.log).slice(-300000);
+      pre.textContent = run.log;
+      if (atBottom) pre.scrollTop = pre.scrollHeight;
+    }
+    run.cancelled = r.cancelled;
+    if (r.running) { renderRun(); pollTimer = setTimeout(poll, 700); return; }
+    run.running = false;
+    if (run.exitCode === null) run.exitCode = r.exitCode;
+    for (const it of run.items.values()) if (it.status === 'Queued' || it.status === 'Working') { it.status = run.cancelled ? 'Cancelled' : 'NotAttempted'; }
+    run.current = null;
+    renderRun();
+    renderActionBar();
+    try { await loadState(); } catch (e) { /* shown elsewhere */ }
+    const failed = Array.from(run.items.values()).filter(i => stInfo(i.status)[0] === 'err').length;
+    const EXIT_TEXT = { 2: 'The engine rejected the request (invalid arguments or download folder).', 3: 'No internet connection, or it was lost during the run.',
+                        4: 'Unsupported operating system.', 5: 'Unexpected error in the engine. Open the logs for details.', 6: 'Stopped: the download folder is full or not writable.' };
+    if (!run.cancelled && EXIT_TEXT[run.exitCode]) toast(EXIT_TEXT[run.exitCode], 'err', 12000);
+    else if (run.cancelled) toast('Run cancelled. Partly downloaded files resume next time.', 'warn');
+    else if (failed) toast(failed + ' item(s) failed. See the results and the log.', 'err');
+    else toast(run.kind === 'resolve' ? 'Source check finished.' : run.kind === 'install' ? 'Installation finished.' : 'Download finished.', 'ok');
+  }
+
+  function handleEvent(ev) {
+    const it = (id) => {
+      if (!run.items.has(id)) { const a = appById(id); run.items.set(id, { id: id, name: a ? a.name : id, status: 'Queued', detail: '', version: '' }); run.order.push(id); }
+      return run.items.get(id);
+    };
+    switch (ev.type) {
+      case 'plan':
+        run.eligible = new Set(ev.eligible || []);
+        run.total = (ev.eligible || []).length;
+        break;
+      case 'app-start':
+        run.current = ev.id; run.prog = null;
+        if (run.kind === 'resolve' || run.kind === 'install') run.total = ev.count;
+        it(ev.id).status = 'Working';
+        break;
+      case 'app-resolved': {
+        const x = it(ev.id); x.version = ev.version || x.version; x.arch = ev.arch || x.arch;
+        break;
+      }
+      case 'progress':
+        if (ev.id === run.current) run.prog = { done: ev.done, total: ev.total, rate: ev.rate };
+        break;
+      case 'app': {
+        const x = it(ev.AppId);
+        x.status = ev.Status; x.version = ev.Version || ''; x.arch = ev.Architecture || '';
+        x.detail = ev.Error || (ev.Status === 'Downloaded' || ev.Status === 'Skipped' ? [ev.FileName, ev.ChecksumStatus, ev.SignatureStatus].filter(Boolean).join(' \u00b7 ') : (ev.Url || ''));
+        x.size = ev.SizeBytes || '';
+        if (run.kind === 'resolve' || !run.eligible || run.eligible.has(ev.AppId)) run.done++;
+        if (ev.AppId === run.current) { run.current = null; run.prog = null; }
+        break;
+      }
+      case 'install': {
+        const x = it(ev.AppId);
+        x.status = ev.Status;
+        x.detail = ev.Error || ((ev.Mode ? ev.Mode + ' install' : '') + (ev.ExitCode !== '' && ev.ExitCode !== undefined ? ', exit code ' + ev.ExitCode : '') + (ev.RebootRequired ? ' \u00b7 restart required' : ''));
+        run.done++;
+        if (ev.AppId === run.current) run.current = null;
+        break;
+      }
+      case 'summary':
+        if (ev.summaryFile) run.summaryFile = ev.summaryFile;
+        if (ev.reportFile) run.reportFile = ev.reportFile;
+        break;
+      case 'end':
+        run.exitCode = ev.exitCode;
+        if (ev.error) toast('Unexpected error: ' + ev.error, 'err');
+        break;
+    }
+  }
+
+  function renderRun() {
+    if (!run) return;
+    const kindTitle = { download: 'Download', resolve: 'Check sources', install: 'Install' }[run.kind] || 'Run';
+    $('runTitle').textContent = kindTitle;
+    const badge = $('runBadge'); badge.textContent = '';
+    if (run.running) badge.append(el('span', { class: 'runpill' }, el('span', { class: 'spin' }), 'Running'));
+    else if (run.cancelled) badge.append(el('span', { class: 'badge warn' }, 'Cancelled'));
+    else badge.append(el('span', { class: 'badge ' + (run.exitCode === 0 ? 'ok' : 'warn') }, 'Finished' + (run.exitCode !== null && run.exitCode !== undefined ? ' \u00b7 exit code ' + run.exitCode : '')));
+
+    const total = Math.max(run.total || 0, 0);
+    let frac = 0;
+    if (run.running && run.current && run.prog && run.prog.total > 0) frac = Math.min(1, run.prog.done / run.prog.total);
+    const pct = total ? Math.min(100, Math.floor((run.done + frac) * 100 / total)) : 0;
+    $('runBar').querySelector('i').style.width = (run.running ? pct : 100) + '%';
+    $('runBar').classList.toggle('indet', run.running && run.kind === 'install' && run.total <= 1);
+    $('runCount').textContent = total ? (run.done + ' of ' + total) : '';
+    $('runPct').textContent = total ? (run.running ? pct : 100) + '%' : '';
+    const cur = run.current ? run.items.get(run.current) : null;
+    $('runStep').textContent = run.running ? (cur ? (run.kind === 'resolve' ? 'Checking ' : run.kind === 'install' ? 'Installing ' : 'Working on ') + cur.name : 'Preparing...') : (run.cancelled ? 'Stopped' : 'Done');
+
+    const box = $('runCurrent');
+    if (run.running && cur && run.kind === 'download') {
+      box.classList.remove('hidden');
+      $('curName').textContent = cur.name;
+      $('curVer').textContent = cur.version ? 'version ' + cur.version : '';
+      $('curArch').textContent = cur.arch ? cur.arch + ' build' : '';
+      const p = run.prog;
+      const bar = $('curBar');
+      if (p && p.total > 0) {
+        const cp = Math.min(100, Math.floor(p.done * 100 / p.total));
+        bar.classList.remove('indet'); bar.querySelector('i').style.width = cp + '%';
+        $('curPct').textContent = cp + '%';
+        let eta = '';
+        if (p.rate > 0 && p.total > p.done) { const sec = Math.round((p.total - p.done) / p.rate); eta = ' \u00b7 ' + (sec >= 60 ? Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s' : sec + ' s') + ' left'; }
+        $('curBytes').textContent = fmtSize(p.done) + ' of ' + fmtSize(p.total) + (p.rate ? ' \u00b7 ' + fmtSize(p.rate) + '/s' : '') + eta;
+      }
+      else if (p) { bar.classList.add('indet'); $('curPct').textContent = ''; $('curBytes').textContent = fmtSize(p.done) + (p.rate ? ' \u00b7 ' + fmtSize(p.rate) + '/s' : '') + ' (size not reported by the server)'; }
+      else { bar.classList.add('indet'); $('curPct').textContent = ''; $('curBytes').textContent = cur.version ? 'Connecting...' : 'Finding the latest version...'; }
+    } else box.classList.add('hidden');
+
+    // totals
+    const counts = {};
+    for (const x of run.items.values()) counts[x.status] = (counts[x.status] || 0) + 1;
+    const tot = $('runTotals'); tot.textContent = '';
+    for (const k of Object.keys(counts)) { if (k === 'Queued' || k === 'Working') continue; const i = stInfo(k); tot.append(el('span', { class: 'badge ' + (i[0] === 'wait' ? '' : i[0]) }, counts[k] + ' \u00b7 ' + i[1])); }
+
+    // results (active and finished first, then queued)
+    const res = $('runResults'); res.textContent = '';
+    const rank = (s) => s === 'Working' ? 0 : s === 'Queued' ? 2 : 1;
+    const items = run.order.map(id => run.items.get(id)).sort((a, b) => rank(a.status) - rank(b.status));
+    for (const x of items) {
+      const i = stInfo(x.status);
+      res.append(el('div', { class: 'res' },
+        el('span', { class: 'st ' + i[0] }, x.status === 'Working' ? el('span', { class: 'spin' }) : icon(i[0] === 'ok' ? 'ok' : i[0] === 'err' ? 'err' : i[0] === 'warn' ? 'warn' : i[0] === 'info' ? 'info' : 'wait')),
+        el('div', null, el('div', null, el('b', null, x.name), el('span', { class: 'muted' }, '  ' + (x.status === 'Working' && run.kind === 'download' ? (run.current === x.id && run.prog ? 'Downloading' : 'Finding the latest version') : i[1]))),
+          x.detail ? el('div', { class: 'detail' + (i[0] === 'err' ? ' err' : '') }, x.detail) : null,
+          (x.status === 'Working' && run.kind === 'download' && run.current === x.id && run.prog && run.prog.total > 0) ? (function () {
+            const cp = Math.min(100, Math.floor(run.prog.done * 100 / run.prog.total));
+            const b = el('div', { class: 'bar' }, el('i')); b.firstChild.style.width = cp + '%';
+            return el('div', { class: 'pctline' }, b, el('span', { class: 'pct' }, cp + '%'));
+          })() : null),
+        el('div', { class: 'right' }, [x.version, x.arch, fmtSize(x.size)].filter(Boolean).join(' \u00b7 '))));
+    }
+
+    $('btnCancel').classList.toggle('hidden', !run.running || run.kind === 'install');
+    $('btnRunClose').textContent = run.running ? 'Hide' : 'Close';
+    $('btnSummary').classList.toggle('hidden', run.running || !run.summaryFile);
+    $('btnOpenReport').classList.toggle('hidden', run.running || !run.reportFile);
+
+    // pill in the action bar while the dialog is hidden
+    const pill = $('runPill'); pill.textContent = '';
+    if (run.running) {
+      pill.classList.remove('hidden');
+      pill.append(el('button', { class: 'btn small', type: 'button', onclick: () => $('dlgRun').showModal() }, el('span', { class: 'spin' }), kindTitle + (total ? ' ' + run.done + '/' + total + ' \u00b7 ' + pct + '%' : '') + ' \u00b7 Show'));
+    } else pill.classList.add('hidden');
+  }
+
+  $('btnRunClose').addEventListener('click', () => $('dlgRun').close());
+  $('btnCancel').addEventListener('click', async () => {
+    if (!confirm('Stop this run? Partly downloaded files are kept and resume next time.')) return;
+    try { await api('/api/cancel', {}); } catch (e) { toast(e.message, 'err'); }
+  });
+  $('btnSummary').addEventListener('click', () => { if (run && run.summaryFile) showText('Run summary', run.summaryFile); });
+  $('btnOpenReport').addEventListener('click', () => { if (run && run.reportFile) openTarget('file', '', run.reportFile); });
+  $('btnOpenLogs').addEventListener('click', () => openTarget('logs'));
+  $('btnOpenDest').addEventListener('click', () => openTarget('destination'));
+
+  async function startRun(mode) {
+    const ids = Array.from(S.selected).filter(id => { const a = appById(id); return a && selectable(a).ok; });
+    if (!ids.length) return;
+    if (mode === 'download') {
+      const big = ids.length >= 15 && !S.data.token.present;
+      if (big && !confirm('No GitHub token is saved. With ' + ids.length + ' applications, GitHub may refuse some lookups (60 per hour). Continue anyway?')) return;
+    }
+    try {
+      await api('/api/run', { mode: mode, apps: ids, destination: S.destination || '', force: S.force, allowWebInstaller: S.allowWeb });
+      startPolling(mode, ids);
+    } catch (e) { toast(e.message, 'err'); }
+  }
+  $('btnDownload').addEventListener('click', () => startRun('download'));
+  $('btnCheck').addEventListener('click', () => startRun('resolve'));
+
+  // ------------------------------------------------------------------ filters and selection
+  $('q').addEventListener('input', (e) => { S.query = e.target.value.trim(); renderNav(); renderList(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !document.querySelector('dialog[open]')) { e.preventDefault(); $('q').focus(); }
+  });
+  $('fFreeware').checked = S.freeware;
+  $('fFreeware').addEventListener('change', (e) => { S.freeware = e.target.checked; store.set('freeware', S.freeware); renderAll(); });
+  $('fCompatible').checked = S.compatibleOnly;
+  $('fCompatible').addEventListener('change', (e) => { S.compatibleOnly = e.target.checked; store.set('compatibleOnly', S.compatibleOnly); renderAll(); });
+  $('fDownloaded').addEventListener('change', (e) => { S.downloadedOnly = e.target.checked; renderAll(); });
+  $('btnSelectView').addEventListener('click', () => {
+    let n = 0;
+    let skippedLic = 0;
+    for (const a of visibleApps(false)) {
+      if (!selectable(a).ok || S.selected.has(a.id)) continue;
+      if (!isFossOrIncluded(a)) { skippedLic++; continue; }
+      S.selected.add(a.id); n++;
+    }
+    if (skippedLic) setTimeout(() => toast(skippedLic + ' freeware app(s) in this view were not selected (FOSS-first). Tick them yourself, or tick "Include freeware in Select all".', '', 7000), 50);
+    saveSel(); renderNotices(); renderList(); renderActionBar();
+    toast(n ? n + ' added to the selection.' : 'Everything eligible in this view is already selected.', n ? 'ok' : '');
+  });
+  $('btnClear').addEventListener('click', () => { S.selected.clear(); saveSel(); renderNotices(); renderList(); renderActionBar(); });
+
+  // ------------------------------------------------------------------ quit
+  $('btnQuit').append(icon('power'), 'Quit');
+  $('btnQuit').addEventListener('click', async () => {
+    const busy = run && run.running;
+    if (!confirm(busy ? 'A run is still in progress; it continues in the background. Stop the UI anyway?' : 'Stop the WindowsEssentials UI?')) return;
+    try { await api('/api/shutdown', {}); } catch (e) { /* already stopping */ }
+    lost = true; clearTimeout(pollTimer);
+    document.body.append(el('div', { class: 'overlay' }, el('div', null, el('h2', { text: 'WindowsEssentials UI stopped' }),
+      el('p', { class: 'muted', text: 'You can close this tab. Start it again with: WindowsEssentials.bat -UI' }))));
+  });
+
+  // keep the server from stopping while the page is open
+  setInterval(() => { if (!lost && !(run && run.running)) api('/api/ping').catch(() => {}); }, 60000);
+
+  // ------------------------------------------------------------------ start
+  $('logo').append(icon('logo'));
+  $('searchIco').append(icon('search'));
+  (async () => {
+    try {
+      const st = await loadState();
+      applyHash();
+      if (st.run && st.run.running) {
+        // The page was reloaded during a run: reattach.
+        startPolling(st.run.kind, []);
+      }
+    } catch (e) {
+      $('apps').textContent = '';
+      $('apps').append(el('div', { class: 'notice err' }, icon('warn'), el('span', null, e.message)));
+    }
+  })();
+})();
+</script>
+</body>
+</html>
