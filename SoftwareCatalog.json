@@ -4295,6 +4295,63 @@
         "date": "",
         "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
       }
+    },
+    {
+      "id": "Klakk",
+      "name": "Klakk",
+      "category": "Media",
+      "description": "Play mechanical keyboard sounds while typing in Windows apps. Includes 14 sound packs.",
+      "license": "Proprietary shareware",
+      "licenseType": "Trial",
+      "publisher": "Klakk",
+      "homepage": "https://tryklakk.com/en/windows/",
+      "downloadSource": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
+      "downloadMethod": "Official Windows 1.4.4 installer (versioned URL)",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Unsigned installer. Three-day trial from first launch. One installer selects x64 or ARM64. Verify the SHA-256 at https://tryklakk.com/en/verify-installer/ before running.",
+      "aliases": [],
+      "tags": [
+        "keyboard",
+        "typing",
+        "audio"
+      ],
+      "resolver": "StaticUrl",
+      "resolverConfig": {
+        "urls": {
+          "x64": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
+          "ARM64": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe"
+        },
+        "extension": "exe"
+      },
+      "allowedHosts": [
+        "downloads.tryklakk.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 100,
+      "fileStem": "Klakk",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": "https://tryklakk.com/en/windows/"
+      },
+      "sourceCheck": {
+        "status": "RuntimeObserved",
+        "date": "2026-12-22",
+        "method": "Windows Server 2025 x64, pwsh 7.6.11, Klakk 1.4.4. Test-SourceUrls resolved, WindowsEssentials.bat downloaded, SHA-256 checked independently against the publisher. ARM64 not tested."
+      }
     }
   ]
 }
