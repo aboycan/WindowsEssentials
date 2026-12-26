@@ -4305,8 +4305,8 @@
       "licenseType": "Trial",
       "publisher": "Klakk",
       "homepage": "https://tryklakk.com/en/windows/",
-      "downloadSource": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
-      "downloadMethod": "Official Windows 1.4.4 installer (versioned URL)",
+      "downloadSource": "https://tryklakk.com/download/klakk-windows.exe",
+      "downloadMethod": "Klakk Windows release feed and versioned publisher CDN URL",
       "distribution": "Offline",
       "packageType": "exe",
       "status": "Available",
@@ -4317,20 +4317,26 @@
       "archPreference": {},
       "forceArch": "",
       "dependencies": [],
-      "notes": "Unsigned installer. Three-day trial from first launch. One installer selects x64 or ARM64. Verify the SHA-256 at https://tryklakk.com/en/verify-installer/ before running.",
+      "notes": "Unsigned offline installer for x64 and ARM64. Three-day trial from first launch. If a matching checksum is unavailable, verify the SHA-256 at https://tryklakk.com/en/verify-installer/ before running.",
       "aliases": [],
       "tags": [
         "keyboard",
         "typing",
         "audio"
       ],
-      "resolver": "StaticUrl",
+      "resolver": "Template",
       "resolverConfig": {
-        "urls": {
-          "x64": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe",
-          "ARM64": "https://downloads.tryklakk.com/Klakk-1.4.4-Windows-Setup.exe"
+        "versionSource": {
+          "type": "JsonPath",
+          "url": "https://tryklakk.com/api/desktop-release.json",
+          "path": "windows.version"
         },
-        "extension": "exe"
+        "urls": {
+          "x64": "https://downloads.tryklakk.com/Klakk-{version}-Windows-Setup.exe",
+          "ARM64": "https://downloads.tryklakk.com/Klakk-{version}-Windows-Setup.exe"
+        },
+        "checksumUrl": "https://github.com/levindong2026/klakk-downloads/releases/download/v{version}/SHA256SUMS.txt",
+        "checksumAlgorithm": "SHA256"
       },
       "allowedHosts": [
         "downloads.tryklakk.com"
@@ -4349,8 +4355,8 @@
       },
       "sourceCheck": {
         "status": "RuntimeObserved",
-        "date": "2026-12-22",
-        "method": "Windows Server 2025 x64, pwsh 7.6.11, Klakk 1.4.4. Test-SourceUrls resolved, WindowsEssentials.bat downloaded, SHA-256 checked independently against the publisher. ARM64 not tested."
+        "date": "2026-12-26",
+        "method": "2026-12-26 UTC. Windows Server 2025 x64, pwsh 7.6.11, Klakk 1.4.5. Test-SourceUrls resolved, WindowsEssentials.bat downloaded, publisher release SHA-256 matched. ARM64 not tested."
       }
     }
   ]
