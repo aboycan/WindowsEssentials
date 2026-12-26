@@ -4295,6 +4295,69 @@
         "date": "",
         "method": "Asset/URL pattern written from vendor documentation knowledge; run Tests/Test-SourceUrls.ps1 to verify."
       }
+    },
+    {
+      "id": "Klakk",
+      "name": "Klakk",
+      "category": "Media",
+      "description": "Play mechanical keyboard sounds while typing in Windows apps. Includes 14 sound packs.",
+      "license": "Proprietary shareware",
+      "licenseType": "Trial",
+      "publisher": "Klakk",
+      "homepage": "https://tryklakk.com/en/windows/",
+      "downloadSource": "https://tryklakk.com/download/klakk-windows.exe",
+      "downloadMethod": "Klakk Windows release feed and versioned publisher CDN URL",
+      "distribution": "Offline",
+      "packageType": "exe",
+      "status": "Available",
+      "architectures": [
+        "x64",
+        "ARM64"
+      ],
+      "archPreference": {},
+      "forceArch": "",
+      "dependencies": [],
+      "notes": "Unsigned offline installer for x64 and ARM64. Three-day trial from first launch. If a matching checksum is unavailable, verify the SHA-256 at https://tryklakk.com/en/verify-installer/ before running.",
+      "aliases": [],
+      "tags": [
+        "keyboard",
+        "typing",
+        "audio"
+      ],
+      "resolver": "Template",
+      "resolverConfig": {
+        "versionSource": {
+          "type": "JsonPath",
+          "url": "https://tryklakk.com/api/desktop-release.json",
+          "path": "windows.version"
+        },
+        "urls": {
+          "x64": "https://downloads.tryklakk.com/Klakk-{version}-Windows-Setup.exe",
+          "ARM64": "https://downloads.tryklakk.com/Klakk-{version}-Windows-Setup.exe"
+        },
+        "checksumUrl": "https://github.com/levindong2026/klakk-downloads/releases/download/v{version}/SHA256SUMS.txt",
+        "checksumAlgorithm": "SHA256"
+      },
+      "allowedHosts": [
+        "downloads.tryklakk.com"
+      ],
+      "signature": {
+        "required": false,
+        "subjectPattern": ""
+      },
+      "minSizeMB": 100,
+      "fileStem": "Klakk",
+      "install": {
+        "type": "exe",
+        "silentArgs": "",
+        "requiresAdmin": false,
+        "docsUrl": "https://tryklakk.com/en/windows/"
+      },
+      "sourceCheck": {
+        "status": "RuntimeObserved",
+        "date": "2026-12-26",
+        "method": "2026-12-26 UTC. Windows Server 2025 x64, pwsh 7.6.11, Klakk 1.4.5. Test-SourceUrls resolved, WindowsEssentials.bat downloaded, publisher release SHA-256 matched. ARM64 not tested."
+      }
     }
   ]
 }
